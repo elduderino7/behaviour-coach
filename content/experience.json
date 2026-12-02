@@ -96,7 +96,16 @@
     "tick_past_label": "Forgot to tick? Tap the days you practised.",
     "between_title": "Ready when you are",
     "between_body": "Your skills are all here. Start a new round whenever it suits you.",
-    "between_button": "Plan the next round"
+    "between_button": "Plan the next round",
+    "round_label": "Round {round}, day {day} of {total}",
+    "round_label_short": "Round {round}",
+    "today_when": "Today {when}",
+    "day_when": "{day} {when}",
+    "mark_done": "{day}, done",
+    "mark_today": "{day}, today",
+    "show_steps": "Show the full steps",
+    "hide_steps": "Show the short version",
+    "checkin_line": "Check-in on {day}, about 2 minutes"
   },
   "after_checkin": {
     "adaptation": "Message and options from routing.json > weekly_adaptation.",

@@ -45,6 +45,18 @@ export function trialContent(
   return !state.short && t.full ? { ...t, ...t.full } : t;
 }
 
+/**
+ * Splits an example that ends with words the parent can say ("…you say: 'You're …'")
+ * into the lead and the quote, so the quote can be shown in its own voice.
+ * Anything else stays one paragraph.
+ */
+export function splitExample(text: string): { lead: string; quote?: string } {
+  const s = text.trim();
+  const i = s.lastIndexOf(": '");
+  if (i < 0 || !/'\.?$/.test(s)) return { lead: s };
+  return { lead: s.slice(0, i + 1), quote: s.slice(i + 3).replace(/'\.?$/, '') };
+}
+
 /** Calendar entries for a plan: the practice series + the round check-in. */
 export function eventsFor(
   state: Pick<AppState, 'moduleId' | 'ageBand' | 'short'>,

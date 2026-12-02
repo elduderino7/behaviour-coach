@@ -1,16 +1,65 @@
 import { useState } from 'preact/hooks';
 import { experience, fill, modules, ui } from '../content';
 import { BecauseNote } from '../components';
-import { Check } from '../icons';
+import { CalendarIcon, Check } from '../icons';
 import type { ScreenProps } from '../App';
 import { currentPlan } from '../state';
-import { daysDone, fromIso, iso } from '../trial';
-import { moduleFor, planSentence, trialContent } from '../planText';
+import { fromIso, iso } from '../trial';
+import { moduleFor, splitExample, trialContent } from '../planText';
 import { easierLabel } from './TrialCheckin';
 
-/** Home screen. "I already do this" and Share come in later sessions. */
+const t = experience.this_week;
+const weekdayShort = (d: string) => ui.weekdays_short[fromIso(d).getDay()];
+
+/**
+ * Round marks: one bar per session. Done = highlighter, today = ringed, every
+ * other day (past or future) looks the same, so nothing marks a day as missed.
+ * Past days and today can be tapped to tick a day that was forgotten.
+ */
+function RoundMarks({
+  days,
+  today,
+  ticks,
+  onToggle,
+}: {
+  days: string[];
+  today: string;
+  ticks: string[];
+  onToggle: (day: string) => void;
+}) {
+  return (
+    <div class="marks">
+      {days.map((d) => {
+        const done = ticks.includes(d);
+        const isToday = d === today;
+        const label = done
+          ? fill(t.mark_done, { day: weekdayShort(d) })
+          : isToday
+            ? fill(t.mark_today, { day: weekdayShort(d) })
+            : weekdayShort(d);
+        const cls = `mark${done ? ' done' : ''}${isToday ? ' today' : ''}`;
+        const inner = (
+          <>
+            <span class="mark-bar" aria-hidden="true" />
+            <span class="mark-label">{label}</span>
+          </>
+        );
+        return d <= today ? (
+          <button key={d} type="button" class={cls} aria-pressed={done} onClick={() => onToggle(d)}>
+            {inner}
+          </button>
+        ) : (
+          <span key={d} class={cls}>
+            {inner}
+          </span>
+        );
+      })}
+    </div>
+  );
+}
+
+/** Home: today's practice first (docs/visual-design.md, "The practice is the hero"). */
 export function ThisWeek({ state, update, go }: ScreenProps) {
-  const t = experience.this_week;
   const module = moduleFor(state);
   const bandId = state.ageBand ?? '4-9';
   const band = module.bands[bandId];
@@ -27,14 +76,13 @@ export function ThisWeek({ state, update, go }: ScreenProps) {
     update({
       ticks: state.ticks.includes(day) ? state.ticks.filter((d) => d !== day) : [...state.ticks, day],
     });
-  const toggleTick = () => toggleDay(today);
 
-  const checkinDue = plan && !plan.checkedIn && today >= plan.checkinDate;
   // Between rounds: the last round is checked in and no new one is planned (for example after "Pause here").
   const between = !!plan?.checkedIn;
-  // Earlier days of this round, so a forgotten tick can still be added.
-  const pastDays = plan && !between ? plan.days.filter((d) => d < today) : [];
+  const checkinDue = !!plan && !between && today >= plan.checkinDate;
   const weekly = state.phase === 'continue' || state.phase === 'weekly';
+  // One filled button per screen: the tick steps back when the check-in or the next round is the main action.
+  const tickIsPrimary = !checkinDue && !between && !tickedToday;
 
   // Tailored for this round by the last round check-in ("Because you said …").
   const last = state.roundCheckins?.[state.roundCheckins.length - 1];
@@ -43,30 +91,43 @@ export function ThisWeek({ state, update, go }: ScreenProps) {
   const shorterRound = !between && plan?.variant === 'shorter';
   const focus = between ? undefined : plan?.focus;
 
+  // Where the parent is in the round, and when the next session is.
+  const round = plan?.round ?? 1;
+  const dayIndex = plan ? plan.days.indexOf(today) : -1;
+  const next = plan && !between ? plan.days.find((d) => d >= today) : undefined;
+  const when = plan?.whenLabel.toLowerCase() ?? '';
+  const whenLine = next
+    ? (next === today ? fill(t.today_when, { when }) : fill(t.day_when, { day: ui.weekdays[fromIso(next).getDay()], when })).trim()
+    : '';
+  const hasPast = !!plan && !between && plan.days.some((d) => d < today && !state.ticks.includes(d));
+
+  const ex = splitExample(band.example);
+  const exampleText = (
+    <>
+      {ex.lead && <p>{ex.lead}</p>}
+      {ex.quote && <p class="quote">{ex.quote}</p>}
+    </>
+  );
   const example = (
     <>
       <h2>{t.example_title}</h2>
-      {focus === 'natural' && becauseTag('natural')}
-      <p>{band.example}</p>
+      {exampleText}
     </>
   );
   const notWorking = (
     <>
-      <h2>{t.not_working_title}</h2>
       {focus === 'pushback' && becauseTag('pushback')}
-      <ul>
+      <h2>{t.not_working_title}</h2>
+      <div class="tips">
         {band.when_it_doesnt_work.map((s) => (
-          <li key={s}>{s}</li>
+          <p key={s}>{s}</p>
         ))}
-      </ul>
+      </div>
     </>
   );
 
   return (
     <section>
-      {modules.status === 'draft' && <p class="draft-label">{ui.draft_label}</p>}
-      {plan && !between && <p class="plan-line">{planSentence(plan)}</p>}
-
       {between && (
         <div class="card">
           <h2>{t.between_title}</h2>
@@ -77,25 +138,23 @@ export function ThisWeek({ state, update, go }: ScreenProps) {
         </div>
       )}
 
-      {checkinDue && (
-        <button type="button" class="primary" onClick={() => go(weekly ? 'checkin' : 'trial_checkin')}>
-          {weekly ? t.weekly_checkin_button : t.checkin_button}
-        </button>
+      {plan && !between && (
+        <p class="round-label">
+          {dayIndex >= 0
+            ? fill(t.round_label, { round, day: dayIndex + 1, total: plan.days.length })
+            : fill(t.round_label_short, { round })}
+        </p>
       )}
 
-      <h1>{module.title}</h1>
-      <p>{module.summary}</p>
-
-      {focus === 'pushback' && notWorking}
-      {focus === 'natural' && example}
-
-      <div class="exercise">
-        <h2>
-          {t.practice_title}
-          <span class="badge">
-            {shorterRound ? t.shorter_label : short ? t.short_label : t.full_label}
-          </span>
-        </h2>
+      <div class="practice card">
+        {whenLine && (
+          <p class="when">
+            <span>{whenLine}</span>
+            <span class="tabular">{plan!.time}</span>
+          </p>
+        )}
+        <h1>{module.title}</h1>
+        {shorterRound && <span class="badge">{t.shorter_label}</span>}
         {shorterRound ? (
           <>
             {last?.easier === 'shorter' && becauseTag('shorter')}
@@ -104,60 +163,66 @@ export function ThisWeek({ state, update, go }: ScreenProps) {
         ) : short ? (
           <p>{band.short_exercise}</p>
         ) : (
-          <ol>
+          <ol class="steps-list">
             {band.exercise.map((step) => (
               <li key={step}>{step}</li>
             ))}
           </ol>
         )}
+        {focus === 'natural' && (
+          <div class="in-card">
+            {becauseTag('natural')}
+            {exampleText}
+          </div>
+        )}
+
+        {plan && !between && (
+          <RoundMarks days={plan.days} today={today} ticks={state.ticks} onToggle={toggleDay} />
+        )}
+        {hasPast && <p class="note">{t.tick_past_label}</p>}
+
+        <button
+          type="button"
+          class={tickIsPrimary ? 'tick primary' : 'tick'}
+          aria-pressed={tickedToday}
+          onClick={() => toggleDay(today)}
+        >
+          <Check />
+          {tickedToday ? t.tick_done : t.tick_label}
+        </button>
         {!shorterRound && (
-          <button type="button" class="link-button" onClick={toggleShort}>
-            {short ? t.show_full : t.show_short}
+          <button type="button" class="link-button centred" onClick={toggleShort}>
+            {short ? t.show_steps : t.hide_steps}
           </button>
         )}
       </div>
 
-      <div class="tick-box">
-        <button type="button" class="tick" aria-pressed={tickedToday} onClick={toggleTick}>
-          <Check />
-          {tickedToday ? t.tick_done : t.tick_label}
+      {checkinDue ? (
+        <button type="button" class="primary" onClick={() => go(weekly ? 'checkin' : 'trial_checkin')}>
+          {weekly ? t.weekly_checkin_button : t.checkin_button}
         </button>
-        {pastDays.length > 0 && (
-          <>
-            <p class="note">{t.tick_past_label}</p>
-            <div class="chips small-gap">
-              {pastDays.map((d) => (
-                <button
-                  key={d}
-                  type="button"
-                  class="chip day"
-                  aria-pressed={state.ticks.includes(d)}
-                  onClick={() => toggleDay(d)}
-                >
-                  {ui.weekdays_short[fromIso(d).getDay()]}
-                </button>
-              ))}
-            </div>
-          </>
-        )}
-        {plan && !between && (
-          <p class="note">
-            {fill(t.trial_days_display, { n: daysDone(plan, state.ticks), total: plan.days.length })}
+      ) : (
+        plan &&
+        !between && (
+          <p class="checkin-line">
+            <CalendarIcon />
+            {fill(t.checkin_line, { day: ui.weekdays[fromIso(plan.checkinDate).getDay()] })}
           </p>
-        )}
-        <p class="note small">{t.tick_note}</p>
-      </div>
+        )
+      )}
 
+      {focus === 'pushback' && notWorking}
       {focus !== 'natural' && example}
       {focus !== 'pushback' && notWorking}
 
       <details class="why">
         <summary>{t.why_title}</summary>
-        <p>{module.how_it_works}</p>
-        <p>{band.why}</p>
+        <p class="margin-note">{module.how_it_works}</p>
+        <p class="margin-note">{band.why}</p>
       </details>
 
       <p class="note">{modules.footer_every_module}</p>
+      {modules.status === 'draft' && <p class="draft-label">{ui.draft_label}</p>}
     </section>
   );
 }
