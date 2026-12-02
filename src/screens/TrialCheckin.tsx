@@ -1,5 +1,6 @@
 import { useState } from 'preact/hooks';
-import { experience, fill, tailoring } from '../content';
+import { experience } from '../content';
+import { BecauseNote, NavList, NavRow, RadioList } from '../components';
 import type { ScreenProps } from '../App';
 import { buildIcs, downloadIcs, isAndroid, phoneTimeZone } from '../calendar';
 import { currentPlan, type AppState, type RoundCheckin } from '../state';
@@ -132,25 +133,18 @@ export function TrialCheckin({ state, update, go }: ScreenProps) {
     return (
       <section>
         <h1>{c.full_version_offer}</h1>
-        <div class="choices">
-          <button type="button" class="choice" onClick={() => nextRound('keep_going', false)}>
-            {c.full_version_options[0]}
-          </button>
-          <button type="button" class="choice" onClick={() => nextRound('keep_going', true)}>
-            {c.full_version_options[1]}
-          </button>
-        </div>
+        <NavList label={c.full_version_offer}>
+          <NavRow title={c.full_version_options[0]} onClick={() => nextRound('keep_going', false)} />
+          <NavRow title={c.full_version_options[1]} onClick={() => nextRound('keep_going', true)} />
+        </NavList>
       </section>
     );
   }
 
-  const because = step
-    ? fill(tailoring.because_you_said, {
-        answer:
-          step.because.kind === 'easier'
-            ? easierLabel(step.because.value, band)
-            : resultLabel(step.because.value),
-      })
+  const becauseAnswer = step
+    ? step.because.kind === 'easier'
+      ? easierLabel(step.because.value, band)
+      : resultLabel(step.because.value)
     : '';
 
   return (
@@ -158,61 +152,45 @@ export function TrialCheckin({ state, update, go }: ScreenProps) {
       <h1>{round === 2 ? c.round2_title : c.title}</h1>
       {round === 2 && <p>{c.round2_intro}</p>}
 
-      <fieldset class="group">
-        <legend>{c.result_question}</legend>
-        <div class="choices">
-          {c.result_options.map((o) => (
-            <button
-              key={o.value}
-              type="button"
-              class="choice"
-              aria-pressed={result === o.value}
-              onClick={() => setResult(o.value as Result)}
-            >
-              {o.label}
-            </button>
-          ))}
-        </div>
-      </fieldset>
+      <RadioList
+        name="result"
+        legend={c.result_question}
+        options={c.result_options}
+        value={result}
+        onChange={(v) => setResult(v as Result)}
+      />
 
-      <fieldset class="group">
-        <legend>{c.easier_question}</legend>
-        <div class="choices">
-          {c.easier_options.map((o) => (
-            <button
-              key={o.value}
-              type="button"
-              class="choice"
-              aria-pressed={easier === o.value}
-              onClick={() => setEasier(o.value as Easier)}
-            >
-              {easierLabel(o.value, band)}
-            </button>
-          ))}
-        </div>
-        <p class="note">{c.easier_note}</p>
+      <RadioList
+        name="easier"
+        legend={c.easier_question}
+        options={c.easier_options.map((o) => ({ value: o.value, label: easierLabel(o.value, band) }))}
+        value={easier}
+        onChange={(v) => setEasier(v as Easier)}
+      >
+        <p class="margin-note">{c.easier_note}</p>
         {easier === undefined && (
-          <button type="button" class="link-button" onClick={() => setEasier(null)}>
+          <button type="button" class="secondary" onClick={() => setEasier(null)}>
             {c.easier_skip}
           </button>
         )}
-      </fieldset>
+      </RadioList>
 
       {step && (
-        <fieldset class="group" aria-live="polite">
-          <legend>{c.next_title}</legend>
-          <p>{c.messages[step.message]}</p>
-          <div class="choices">
+        <div class="group" aria-live="polite">
+          <h2>{c.next_title}</h2>
+          <p class="margin-note">{c.messages[step.message]}</p>
+          <NavList label={c.next_title}>
             {step.options.map((o) => (
-              <button key={o} type="button" class="choice" onClick={() => choose(o)}>
-                {o === step.recommended && <span class="badge">{c.recommended_label}</span>}
-                <span class="card-title">{c.next_options[o]}</span>
-                {o === step.recommended && <span class="because">{because}</span>}
-              </button>
+              <NavRow
+                key={o}
+                title={c.next_options[o]}
+                tag={o === step.recommended ? c.recommended_label : undefined}
+                extra={o === step.recommended ? <BecauseNote answer={becauseAnswer} /> : undefined}
+                onClick={() => choose(o)}
+              />
             ))}
-          </div>
-        </fieldset>
-      )}
-    </section>
+          </NavList>
+        </div>
+      )}    </section>
   );
 }

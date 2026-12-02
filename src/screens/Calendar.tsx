@@ -4,6 +4,8 @@ import type { ScreenProps } from '../App';
 import { buildIcs, downloadIcs, googleCalendarUrl, phoneTimeZone } from '../calendar';
 import { currentPlan } from '../state';
 import { eventsFor } from '../planText';
+import { NavList, NavRow } from '../components';
+import { Check } from '../icons';
 
 /** After "Add reminders": one Google Calendar link per entry on Android, or the downloaded file. */
 export function Calendar({ state, update, go }: ScreenProps) {
@@ -30,25 +32,20 @@ export function Calendar({ state, update, go }: ScreenProps) {
 
       {google ? (
         <>
-          <div class="choices">
+          <NavList label={c.title}>
             {events.map((e) => (
-              <a
+              <NavRow
                 key={e.id}
-                class={`choice${opened[e.id] ? ' selected' : ''}`}
                 href={googleCalendarUrl(e, tz)}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setOpened({ ...opened, [e.id]: true })}
-              >
-                <span class="card-title">
-                  {e.id === 'practice'
-                    ? fill(ca.practice_button, { n: plan.days.length })
-                    : ca.checkin_button}
-                </span>
-                {opened[e.id] && <span class="badge">{ca.added}</span>}
-              </a>
+                title={e.id === 'practice' ? fill(ca.practice_button, { n: plan.days.length }) : ca.checkin_button}
+                tag={opened[e.id] ? ca.added : undefined}
+                trailing={opened[e.id] ? <Check /> : undefined}
+              />
             ))}
-          </div>
+          </NavList>
           <p class="note small">{ca.google_note}</p>
           <button type="button" class="link-button inline small-gap" onClick={download}>
             {ca.fallback_link}
@@ -60,9 +57,11 @@ export function Calendar({ state, update, go }: ScreenProps) {
         </button>
       )}
 
-      <button type="button" class="primary" onClick={done}>
-        {c.continue_button}
-      </button>
+      <div class="actions">
+        <button type="button" class="primary" onClick={done}>
+          {c.continue_button}
+        </button>
+      </div>
     </section>
   );
 }

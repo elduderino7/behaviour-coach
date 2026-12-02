@@ -1,6 +1,7 @@
 import { useState } from 'preact/hooks';
 import { experience, intake } from '../content';
 import type { ScreenProps } from '../App';
+import { NavList, NavRow, StepProgress } from '../components';
 
 const question = intake.questions.find((q) => q.id === 'age_band')!;
 
@@ -17,21 +18,15 @@ export function Age({ update, go }: ScreenProps) {
 
   return (
     <section>
-      <p class="progress">{experience.quick_start.age.progress}</p>
+      <StepProgress step={1} total={3} label={experience.quick_start.age.progress} />
       <h1>{question.text}</h1>
-      {outside && <p class="note">{experience.quick_start.age.other_message}</p>}
-      <div class="choices">
+      {outside && <p class="margin-note">{experience.quick_start.age.other_message}</p>}
+      <NavList label={question.text}>
         {bands.map((o) => (
-          <button key={o.value} type="button" class="choice" onClick={() => choose(o.value)}>
-            {o.label}
-          </button>
+          <NavRow key={o.value} title={o.label} onClick={() => choose(o.value)} />
         ))}
-        {other && !outside && (
-          <button type="button" class="choice quiet" onClick={() => setOutside(true)}>
-            {other.label}
-          </button>
-        )}
-      </div>
+        {other && !outside && <NavRow title={other.label} quiet onClick={() => setOutside(true)} />}
+      </NavList>
     </section>
   );
 }

@@ -1,9 +1,13 @@
 import { experience, modules } from '../content';
 import type { ScreenProps } from '../App';
+import { NavList, NavRow, StepProgress } from '../components';
+import { nextRoundNumber } from '../state';
 
 export function PickStrategy({ state, update, go }: ScreenProps) {
   const c = experience.quick_start.pick_strategy;
   const options = c.options.map((id) => modules.modules.find((m) => m.id === id)!);
+  // The step counter only belongs to the fast start, not to "Try a different skill" later.
+  const firstRun = nextRoundNumber(state) === 1;
 
   const choose = (id: string) => {
     update({ moduleId: id });
@@ -12,23 +16,21 @@ export function PickStrategy({ state, update, go }: ScreenProps) {
 
   return (
     <section>
-      <p class="progress">{c.progress}</p>
+      {firstRun && <StepProgress step={2} total={3} label={c.progress} />}
       <h1>{c.title}</h1>
-      <p class="note">{c.intro}</p>
-      <div class="choices">
+      <p class="intro">{c.intro}</p>
+      <NavList label={c.title}>
         {options.map((m) => (
-          <button
+          <NavRow
             key={m.id}
-            type="button"
-            class={`choice card${state.moduleId === m.id ? ' selected' : ''}`}
+            serif
+            tag={m.id === c.recommended ? c.recommended_label : undefined}
+            title={m.title}
+            description={m.teaser}
             onClick={() => choose(m.id)}
-          >
-            {m.id === c.recommended && <span class="badge">{c.recommended_label}</span>}
-            <span class="card-title">{m.title}</span>
-            <span class="card-body">{m.teaser}</span>
-          </button>
+          />
         ))}
-      </div>
+      </NavList>
     </section>
   );
 }

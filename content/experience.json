@@ -88,7 +88,7 @@
     "example_title": "Example",
     "not_working_title": "When it doesn't work",
     "why_title": "Why this works",
-    "tick_done": "Practised today ✓",
+    "tick_done": "Practised today",
     "trial_days_display": "Practised on {n} of {total} days",
     "checkin_button": "How did it go?",
     "weekly_checkin_button": "Weekly check-in",

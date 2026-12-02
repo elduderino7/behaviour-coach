@@ -5,6 +5,7 @@ import { buildIcs, downloadIcs, isAndroid, phoneTimeZone } from '../calendar';
 import { addDays, fromIso, iso, makePlan, nextRoundDays, startsToday, trialDays, type PracticePlan } from '../trial';
 import { checkinSentence, eventsFor, planSentence, trialContent } from '../planText';
 import { nextRoundNumber } from '../state';
+import { StepProgress } from '../components';
 
 const c = experience.quick_start.how;
 type Choice = number | 'other' | null;
@@ -80,7 +81,7 @@ export function How({ state, update, go }: ScreenProps) {
 
   return (
     <section>
-      {round === 1 && <p class="progress">{c.progress}</p>}
+      {round === 1 && <StepProgress step={3} total={3} label={c.progress} />}
       <h1>{trialContent(state).question}</h1>
 
       <div class="chips" role="group" aria-label={trialContent(state).question}>
@@ -161,13 +162,15 @@ export function How({ state, update, go }: ScreenProps) {
         </div>
       )}
 
-      <button type="button" class="primary" disabled={!plan} onClick={() => finish(true)}>
-        {fill(c.calendar_button, { n: plan ? plan.days.length : 3 })}
-      </button>
-      <button type="button" class="secondary" disabled={!plan} onClick={() => finish(false)}>
-        {c.skip_button}
-      </button>
-      <p class="note small">{c.privacy_note}</p>
+      <div class="actions">
+        <button type="button" class="primary" disabled={!plan} onClick={() => finish(true)}>
+          {fill(c.calendar_button, { n: plan ? plan.days.length : 3 })}
+        </button>
+        <button type="button" class="secondary" disabled={!plan} onClick={() => finish(false)}>
+          {c.skip_button}
+        </button>
+        <p class="note small centred">{c.privacy_note}</p>
+      </div>
     </section>
   );
 }

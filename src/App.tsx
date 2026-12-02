@@ -11,6 +11,7 @@ import { ThisWeek } from './screens/ThisWeek';
 import { TrialCheckin } from './screens/TrialCheckin';
 import { Help } from './screens/Help';
 import { Placeholder } from './screens/Placeholder';
+import { ChevronLeft } from './icons';
 
 export interface ScreenProps {
   state: AppState;
@@ -62,7 +63,8 @@ export function App() {
     <div class="app">
       <header class="topbar">
         {stack.length > 1 ? (
-          <button type="button" class="link-button" onClick={back}>
+          <button type="button" class="link-button back" onClick={back}>
+            <ChevronLeft />
             {ui.back_button}
           </button>
         ) : (

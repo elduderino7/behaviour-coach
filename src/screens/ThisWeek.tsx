@@ -1,5 +1,7 @@
 import { useState } from 'preact/hooks';
-import { experience, fill, modules, tailoring, ui } from '../content';
+import { experience, fill, modules, ui } from '../content';
+import { BecauseNote } from '../components';
+import { Check } from '../icons';
 import type { ScreenProps } from '../App';
 import { currentPlan } from '../state';
 import { daysDone, fromIso, iso } from '../trial';
@@ -36,9 +38,7 @@ export function ThisWeek({ state, update, go }: ScreenProps) {
 
   // Tailored for this round by the last round check-in ("Because you said …").
   const last = state.roundCheckins?.[state.roundCheckins.length - 1];
-  const becauseTag = (value: string) => (
-    <p class="because">{fill(tailoring.because_you_said, { answer: easierLabel(value, bandId) })}</p>
-  );
+  const becauseTag = (value: string) => <BecauseNote answer={easierLabel(value, bandId)} />;
   // A finished round's focus and shorter version end with it.
   const shorterRound = !between && plan?.variant === 'shorter';
   const focus = between ? undefined : plan?.focus;
@@ -68,8 +68,8 @@ export function ThisWeek({ state, update, go }: ScreenProps) {
       {plan && !between && <p class="plan-line">{planSentence(plan)}</p>}
 
       {between && (
-        <div class="summary">
-          <p><strong>{t.between_title}</strong></p>
+        <div class="card">
+          <h2>{t.between_title}</h2>
           <p>{t.between_body}</p>
           <button type="button" class="primary" onClick={() => go('how')}>
             {t.between_button}
@@ -119,6 +119,7 @@ export function ThisWeek({ state, update, go }: ScreenProps) {
 
       <div class="tick-box">
         <button type="button" class="tick" aria-pressed={tickedToday} onClick={toggleTick}>
+          <Check />
           {tickedToday ? t.tick_done : t.tick_label}
         </button>
         {pastDays.length > 0 && (
