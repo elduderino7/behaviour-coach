@@ -87,3 +87,7 @@ Implementation notes: on Android the calendar step uses Google Calendar links, a
 | --- | --- | --- | --- |
 | Round check-in | "What would make the next round easier?" with fixes as options | Wrong timing, practice hard to fit in, resistance; feeling judged when asked what went wrong | Koerting et al. 2013 (practical barriers); solution-focused framing; engagement review (feeling judged) |
 | Round check-in | Shorter version on request | Practice is hard to fit in | Weekly adaptation rationale (short repeat); implementation intentions (Gollwitzer & Sheeran 2006) |
+
+### 2026-12-02: everyday tone, not forced positivity (decided by Tim)
+
+The wording rule (CLAUDE.md rule 6, wording principle 5 in `docs/checkin-tailoring.md`) no longer bans words like "hard", "didn't work" or "missed a day". They're allowed where people would naturally say them, as long as the text never judges, never counts what wasn't done, and follows a hard word with normalising or a next step. Reason: text that steers around everyday words sounds forced, and forced reassurance is less believable; the overall tone stays warm and positive. Feeling judged remains the barrier this guards against, so the "What would make the next round easier?" row above still holds: options stay as fixes the parent can choose.

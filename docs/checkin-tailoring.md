@@ -12,11 +12,15 @@ Onboarding stays as it is (age, pick a skill, when). Tailoring moves into the ch
 
 ## Wording principles (apply to every question below)
 
-1. Ask about the next try, not the last one.
+1. Lead with the next try. Asking about the last one is fine when it's the natural question ("What was hard?"), as long as the answers lead to a next step.
 2. Answer options are things the parent can choose, never judgements of the parent or the child.
 3. Use "yet" and "for now" for anything unfinished.
 4. Normalise in one short line, no empty praise.
-5. Never use "missed", "failed", "behind", "why didn't you" or streak counts (rule 6).
+5. **Positive overall, everyday where it counts** (changed by Tim, 2 Dec 2026). The tone is warm and reassuring, but it should sound like a supportive friend, not a careful leaflet. Ordinary words such as "hard", "tricky", "didn't work", "went wrong" or "missed a day" are fine where people would naturally say them, above all to name a real difficulty before helping with it ("What was hard this time?", "Missed a day? That's normal."). Steering around them where they're expected makes the text sound forced and less believable. What stays out (rule 6):
+   - judging or blaming the parent or the child ("you failed", "you're behind", "why didn't you …");
+   - counting or showing what wasn't done (no streaks, missed-day counts or overdue marks);
+   - ending on the negative: a hard word is followed, in the same line or the next, by normalising or a next step.
+   Test: would a supportive friend say it this way? If the reassuring version sounds stilted, use the everyday one.
 6. Every tailoring question shows a one-line reason ("We'll use this to …") and a **Skip** link.
 7. Tailoring is never about symptoms or the child's condition (rule 3). Only situations, interests, logistics and the parent's own energy.
 8. Tailoring answers never leave the app: not in calendar titles or notes, not in shared text (rule 8).
@@ -391,7 +395,7 @@ All of it local (rule 1), included in export and removed by "Delete everything".
 - [ ] Choosing "A shorter version" makes the next round's calendar entries use `trial.shorter`.
 - [ ] Situation tips and "Ideas from you" appear on This week for the right skill, never in calendar text (discretion test with sentinels passes).
 - [ ] Test menu: every question opens in preview, Previous/Next cycles through all of them, "Run a check-in as…" shows the picker's choice per slot, nothing is saved in either mode.
-- [ ] No text says the parent missed, failed or is behind (rule 6). No new forbidden words outside Help (rule 3). No hard-coded user-facing text (rule 4).
+- [ ] No text judges the parent or child, says they failed or are behind, or counts what wasn't done; everyday words like "hard" are followed by normalising or a next step (rule 6, wording principle 5). No new forbidden words outside Help (rule 3). No hard-coded user-facing text (rule 4).
 - [ ] Production build still has `connect-src 'none'`. Tests pass.
 
 ## Add to `docs/design-rationale.md`

@@ -353,6 +353,7 @@
     "Say 'parent' or 'carer', never assume a mother. Rotate examples between dads, mums and other carers when new examples are written.",
     "Plain language, short sentences, one idea per sentence. Each exercise step fits on one phone line where possible.",
     "Normalise difficulty ('most parents find...'); never imply blame.",
+    "Warm and reassuring overall, but everyday: words like 'hard' or 'didn't work' are fine where people would naturally say them, followed by normalising or a next step (CLAUDE.md rule 6).",
     "No medical words (see CLAUDE.md rule 3)."
   ],
   "calendar_text_rule": "Rule 8 in CLAUDE.md: event titles and notes must look ordinary to anyone else who sees them (lock screen, shared calendar, calendar provider) and still be clear to the parent. No words about children, family, behaviour, parenting, emotions or health. Checked by src/discretion.test.ts."

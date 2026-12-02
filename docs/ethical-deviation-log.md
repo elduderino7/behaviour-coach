@@ -26,7 +26,7 @@ Added during the build: rule 8 (discreet outside the app) and rule 9 (this log).
 | A4 | Temporary test menu | Design rationale, 6 | **Must close before friend launch** |
 | A5 | Saved data from the first fast start discarded | Data ownership | Closed (one-off), confirmed by Tim |
 | A6 | Fast start instead of the full intake | Design rationale | Open, review after friend test |
-| A8 | "Missed a day?" kept in special time tips | 6 (wording) | Accepted, review with B4 |
+| A8 | "Missed a day?" kept in special time tips | 6 (wording) | Closed 2 Dec 2026: wording rule changed |
 | B1 | Hosting on GitHub Pages | 1 | Open, tell testers |
 | B2 | Public repository | Privacy of the maker | Accepted |
 | B3 | GitHub user ID looked up via GitHub's API | 1 (in spirit) | Closed (one-off) |
@@ -105,6 +105,8 @@ Added during the build: rule 8 (discreet outside the app) and rule 9 (this log).
 - **Risk minimised by:** It's a tip the parent reads, never a count or a message about them; no screen tracks or shows missed days. New check-in and tailoring text still avoids the word.
 - **Decided by:** Tim, 25 Nov 2026.
 - **Review:** With the professional content review (B4).
+- **Closed, 2 Dec 2026:** Tim relaxed the wording rule. Everyday words like "hard" or "missed a day" are now allowed where people would naturally say them, as long as the text never judges, never counts what wasn't done, and follows the word with normalising or a next step (rule 6 in `CLAUDE.md`, wording principle 5 in `docs/checkin-tailoring.md`). This line meets the new rule, so it is no longer a deviation. The overall tone still goes to the professional content review (B4).
+
 ---
 
 ## Part B: in how the app is made and hosted
