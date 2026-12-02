@@ -92,7 +92,11 @@
     "trial_days_display": "Practised on {n} of {total} days",
     "checkin_button": "How did it go?",
     "weekly_checkin_button": "Weekly check-in",
-    "shorter_label": "Shorter version"
+    "shorter_label": "Shorter version",
+    "tick_past_label": "Forgot to tick? Tap the days you practised.",
+    "between_title": "Ready when you are",
+    "between_body": "Your skills are all here. Start a new round whenever it suits you.",
+    "between_button": "Plan the next round"
   },
   "after_checkin": {
     "adaptation": "Message and options from routing.json > weekly_adaptation.",
@@ -222,6 +226,7 @@
       "change_days_label": "Days",
       "change_time_label": "Time",
       "change_days_hint": "Pick 2 to 5 days.",
+      "today": "Today",
       "tomorrow": "Tomorrow",
       "list_and": " and ",
       "calendar_button": "Add {n} reminders",
@@ -313,8 +318,11 @@
       "change_time": "Try a different time",
       "change": "Change time or days",
       "other_skill": "Try a different skill",
-      "rhythm": "Move to a weekly rhythm"
+      "rhythm": "Move to a weekly rhythm",
+      "pause": "Pause here for now"
     },
+    "round2_title": "Two rounds done",
+    "round2_intro": "Thanks for sticking with it. Here's how this round went, and what could come next.",
     "full_version_offer": "Ready for the 10-minute version?",
     "full_version_options": [
       "Yes, try 10 minutes",

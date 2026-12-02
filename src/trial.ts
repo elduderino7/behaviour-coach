@@ -56,6 +56,22 @@ export function trialDays(startFrom: Date, rule: 'school' | 'any', count = 3): D
   return days;
 }
 
+/**
+ * Rounds after the first start on the check-in day itself (Tim, 2 Dec 2026:
+ * 3 days, then the next 3 days straight after), as long as today is a
+ * practice day for the rule and the practice time hasn't passed yet.
+ */
+export function startsToday(now: Date, rule: 'school' | 'any', time: string): boolean {
+  if (rule === 'school' && isWeekend(now)) return false;
+  const [h, m] = time.split(':').map(Number);
+  return now.getHours() * 60 + now.getMinutes() < h * 60 + m;
+}
+
+/** The next round's practice days: from today if `startsToday`, otherwise from tomorrow. */
+export function nextRoundDays(now: Date, rule: 'school' | 'any', time: string, count = 3): Date[] {
+  return trialDays(startsToday(now, rule, time) ? addDays(now, -1) : now, rule, count);
+}
+
 /** The check-in is the day after the last session. */
 export function checkinDateFor(days: Date[]): Date {
   return addDays(days[days.length - 1], 1);
@@ -99,10 +115,13 @@ export function practiceRrule(isoDays: string[]): string {
 export function dayList(
   isoDays: string[],
   today: Date,
-  words: { tomorrow: string; and: string; weekdays: string[] },
+  words: { today?: string; tomorrow: string; and: string; weekdays: string[] },
 ): string {
+  const now = iso(today);
   const tomorrow = iso(addDays(today, 1));
-  const names = isoDays.map((s) => (s === tomorrow ? words.tomorrow : words.weekdays[fromIso(s).getDay()]));
+  const names = isoDays.map((s) =>
+    s === now && words.today ? words.today : s === tomorrow ? words.tomorrow : words.weekdays[fromIso(s).getDay()],
+  );
   if (names.length === 1) return names[0];
   return names.slice(0, -1).join(', ') + words.and + names[names.length - 1];
 }

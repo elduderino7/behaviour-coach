@@ -2,7 +2,7 @@ import { useState } from 'preact/hooks';
 import { experience, fill, modules, tailoring, ui } from '../content';
 import type { ScreenProps } from '../App';
 import { currentPlan } from '../state';
-import { daysDone, iso } from '../trial';
+import { daysDone, fromIso, iso } from '../trial';
 import { moduleFor, planSentence, trialContent } from '../planText';
 import { easierLabel } from './TrialCheckin';
 
@@ -21,12 +21,17 @@ export function ThisWeek({ state, update, go }: ScreenProps) {
     setShort(!short);
     update({ short: !short });
   };
-  const toggleTick = () =>
+  const toggleDay = (day: string) =>
     update({
-      ticks: tickedToday ? state.ticks.filter((d) => d !== today) : [...state.ticks, today],
+      ticks: state.ticks.includes(day) ? state.ticks.filter((d) => d !== day) : [...state.ticks, day],
     });
+  const toggleTick = () => toggleDay(today);
 
   const checkinDue = plan && !plan.checkedIn && today >= plan.checkinDate;
+  // Between rounds: the last round is checked in and no new one is planned (for example after "Pause here").
+  const between = !!plan?.checkedIn;
+  // Earlier days of this round, so a forgotten tick can still be added.
+  const pastDays = plan && !between ? plan.days.filter((d) => d < today) : [];
   const weekly = state.phase === 'continue' || state.phase === 'weekly';
 
   // Tailored for this round by the last round check-in ("Because you said …").
@@ -34,8 +39,9 @@ export function ThisWeek({ state, update, go }: ScreenProps) {
   const becauseTag = (value: string) => (
     <p class="because">{fill(tailoring.because_you_said, { answer: easierLabel(value, bandId) })}</p>
   );
-  const shorterRound = plan?.variant === 'shorter';
-  const focus = plan?.focus;
+  // A finished round's focus and shorter version end with it.
+  const shorterRound = !between && plan?.variant === 'shorter';
+  const focus = between ? undefined : plan?.focus;
 
   const example = (
     <>
@@ -59,7 +65,17 @@ export function ThisWeek({ state, update, go }: ScreenProps) {
   return (
     <section>
       {modules.status === 'draft' && <p class="draft-label">{ui.draft_label}</p>}
-      {plan && <p class="plan-line">{planSentence(plan)}</p>}
+      {plan && !between && <p class="plan-line">{planSentence(plan)}</p>}
+
+      {between && (
+        <div class="summary">
+          <p><strong>{t.between_title}</strong></p>
+          <p>{t.between_body}</p>
+          <button type="button" class="primary" onClick={() => go('how')}>
+            {t.between_button}
+          </button>
+        </div>
+      )}
 
       {checkinDue && (
         <button type="button" class="primary" onClick={() => go(weekly ? 'checkin' : 'trial_checkin')}>
@@ -105,7 +121,25 @@ export function ThisWeek({ state, update, go }: ScreenProps) {
         <button type="button" class="tick" aria-pressed={tickedToday} onClick={toggleTick}>
           {tickedToday ? t.tick_done : t.tick_label}
         </button>
-        {plan && (
+        {pastDays.length > 0 && (
+          <>
+            <p class="note">{t.tick_past_label}</p>
+            <div class="chips small-gap">
+              {pastDays.map((d) => (
+                <button
+                  key={d}
+                  type="button"
+                  class="chip day"
+                  aria-pressed={state.ticks.includes(d)}
+                  onClick={() => toggleDay(d)}
+                >
+                  {ui.weekdays_short[fromIso(d).getDay()]}
+                </button>
+              ))}
+            </div>
+          </>
+        )}
+        {plan && !between && (
           <p class="note">
             {fill(t.trial_days_display, { n: daysDone(plan, state.ticks), total: plan.days.length })}
           </p>

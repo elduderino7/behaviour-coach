@@ -2,7 +2,7 @@ import { useState } from 'preact/hooks';
 import { experience, fill, ui } from '../content';
 import type { ScreenProps } from '../App';
 import { buildIcs, downloadIcs, isAndroid, phoneTimeZone } from '../calendar';
-import { addDays, fromIso, iso, makePlan, trialDays, type PracticePlan } from '../trial';
+import { addDays, fromIso, iso, makePlan, nextRoundDays, startsToday, trialDays, type PracticePlan } from '../trial';
 import { checkinSentence, eventsFor, planSentence, trialContent } from '../planText';
 import { nextRoundNumber } from '../state';
 
@@ -26,19 +26,25 @@ export function How({ state, update, go }: ScreenProps) {
     setCustomTime(null);
   };
 
+  // Round 1 (fast start) starts tomorrow. Later rounds start today if the time is still ahead.
+  const round = nextRoundNumber(state);
   let plan: PracticePlan | null = null;
+  let fromToday = false;
   if (choice !== null) {
     const opt = choice === 'other' ? null : c.when_options[choice];
     const rule = (opt?.days ?? 'any') as 'school' | 'any';
     const time = customTime ?? opt?.time ?? otherTime;
     const label = opt?.label ?? otherLabel.trim();
+    fromToday = round > 1 && startsToday(today, 'any', time);
     const days = customDays
       ? customDays.map(fromIso)
-      : trialDays(today, rule);
+      : round > 1
+        ? nextRoundDays(today, rule, time)
+        : trialDays(today, rule);
     plan = makePlan(days, time, label, customDays ? 'custom' : rule);
   }
 
-  const next7 = Array.from({ length: 7 }, (_, i) => iso(addDays(today, i + 1)));
+  const next7 = Array.from({ length: 7 }, (_, i) => iso(addDays(today, fromToday ? i : i + 1)));
   const toggleDay = (d: string) => {
     if (!plan) return;
     const current = customDays ?? plan.days;
@@ -48,7 +54,6 @@ export function How({ state, update, go }: ScreenProps) {
 
   const finish = (withReminders: boolean) => {
     if (!plan) return;
-    const round = nextRoundNumber(state);
     const base = {
       trial: { ...plan, round },
       followUp: undefined,
@@ -75,7 +80,7 @@ export function How({ state, update, go }: ScreenProps) {
 
   return (
     <section>
-      <p class="progress">{c.progress}</p>
+      {round === 1 && <p class="progress">{c.progress}</p>}
       <h1>{trialContent(state).question}</h1>
 
       <div class="chips" role="group" aria-label={trialContent(state).question}>
@@ -137,7 +142,7 @@ export function How({ state, update, go }: ScreenProps) {
                     aria-pressed={plan!.days.includes(d)}
                     onClick={() => toggleDay(d)}
                   >
-                    {d === next7[0] ? c.tomorrow : shortWeekday(d)}
+                    {d === iso(today) ? c.today : d === iso(addDays(today, 1)) ? c.tomorrow : shortWeekday(d)}
                   </button>
                 ))}
               </div>

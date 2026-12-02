@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { hardRoundsInARow, resultFromTicks, roundNextStep, type NextStepInput } from './rounds';
 
-const base: NextStepInput = { round: 1, result: 'some', skill: 'm1_special_time', hardRoundsInARowWithSkill: 0 };
+const base: NextStepInput = { round: 1, result: 'some', skill: 'm1_special_time', hardRoundsInARowWithSkill: 0, weeklyAvailable: true };
 const run = (p: Partial<NextStepInput>) => roundNextStep({ ...base, ...p });
 
 describe('roundNextStep: one test per table row', () => {
   it('hard twice in a row with one skill → try a different skill', () => {
     const s = run({ round: 2, result: 'none', hardRoundsInARowWithSkill: 1 });
     expect(s.recommended).toBe('other_skill');
-    expect(s.options).toEqual(['other_skill', 'change_time', 'keep_as_is', 'rhythm']);
+    expect(s.options).toEqual(['other_skill', 'change_time', 'keep_as_is', 'rhythm', 'pause']);
     expect(s.message).toBe('two_hard');
   });
 
@@ -52,13 +52,13 @@ describe('roundNextStep: one test per table row', () => {
 
   it('ready_more in round 2 → keep going, weekly rhythm offered last', () => {
     const s = run({ round: 2, easier: 'ready_more', result: 'all' });
-    expect(s.options).toEqual(['keep_going', 'change', 'other_skill', 'rhythm']);
+    expect(s.options).toEqual(['keep_going', 'change', 'other_skill', 'rhythm', 'pause']);
     expect(s.message).toBe('ready_more');
   });
 
   it('ready_more in round 3+ → weekly rhythm recommended', () => {
     const s = run({ round: 4, easier: 'ready_more', result: 'all' });
-    expect(s.options).toEqual(['rhythm', 'keep_going', 'other_skill', 'change']);
+    expect(s.options).toEqual(['rhythm', 'keep_going', 'other_skill', 'change', 'pause']);
     expect(s.message).toBe('ready_more_rhythm');
   });
 
@@ -88,6 +88,36 @@ describe('roundNextStep: extra cases', () => {
       expect(run({ round: 2, easier }).options).toContain('rhythm');
     }
     expect(run({ round: 2, result: 'none' }).options).toContain('rhythm');
+  });
+});
+
+describe('roundNextStep: while the weekly check-in is not built', () => {
+  const noWeekly = (p: Partial<NextStepInput>) => run({ ...p, weeklyAvailable: false });
+
+  it('is the default', () => {
+    expect(roundNextStep({ round: 2, result: 'all', skill: 'm1_special_time', hardRoundsInARowWithSkill: 0 }).options).not.toContain('rhythm');
+  });
+
+  it('never offers the weekly rhythm, in any round or row', () => {
+    for (const round of [1, 2, 3, 5]) {
+      for (const easier of ['better_time', 'shorter', 'pushback', 'natural', 'ready_more', undefined] as const) {
+        expect(noWeekly({ round, easier }).options).not.toContain('rhythm');
+      }
+    }
+  });
+
+  it('round 3+ ready for more → keep going recommended instead', () => {
+    expect(noWeekly({ round: 3, easier: 'ready_more', result: 'all' })).toMatchObject({
+      recommended: 'keep_going',
+      message: 'ready_more',
+      options: ['keep_going', 'change', 'other_skill', 'pause'],
+    });
+    expect(noWeekly({ round: 3, result: 'some' })).toMatchObject({ recommended: 'keep_going', message: 'ok' });
+  });
+
+  it('pause is offered last from round 2, never in round 1', () => {
+    expect(noWeekly({ round: 1, easier: 'pushback' }).options).not.toContain('pause');
+    expect(noWeekly({ round: 2, easier: 'pushback' }).options).toEqual(['keep_going', 'change', 'other_skill', 'pause']);
   });
 });
 

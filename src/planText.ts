@@ -7,7 +7,7 @@ import { planEvents, type ReminderEvent, type TrialContent } from './calendar';
 const how = experience.quick_start.how;
 
 export function planSentence(plan: PracticePlan, today = new Date()): string {
-  const days = dayList(plan.days, today, { tomorrow: how.tomorrow, and: how.list_and, weekdays: ui.weekdays });
+  const days = dayList(plan.days, today, { today: how.today, tomorrow: how.tomorrow, and: how.list_and, weekdays: ui.weekdays });
   return plan.whenLabel
     ? fill(how.plan_line, { days, when: plan.whenLabel.toLowerCase() })
     : fill(how.plan_line_custom, { days, time: plan.time });

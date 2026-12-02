@@ -3,7 +3,7 @@ import { experience, fill, tailoring } from '../content';
 import type { ScreenProps } from '../App';
 import { buildIcs, downloadIcs, isAndroid, phoneTimeZone } from '../calendar';
 import { currentPlan, type AppState, type RoundCheckin } from '../state';
-import { daysDone, iso, makePlan, trialDays, type PracticePlan } from '../trial';
+import { daysDone, iso, makePlan, nextRoundDays, type PracticePlan } from '../trial';
 import { eventsFor } from '../planText';
 import {
   hardRoundsInARow,
@@ -70,12 +70,12 @@ export function TrialCheckin({ state, update, go }: ScreenProps) {
     };
   };
 
-  /** Next round: 3 more days at the same time, through the usual calendar step. */
+  /** Next round: 3 more days at the same time, from today if the time is still ahead. */
   const nextRound = (choice: NextOption, short: boolean) => {
     const patch = record(choice);
     const rule = plan.dayRule === 'school' ? 'school' : 'any';
     const next: PracticePlan = {
-      ...makePlan(trialDays(new Date(), rule, 3), plan.time, plan.whenLabel, rule),
+      ...makePlan(nextRoundDays(new Date(), rule, plan.time), plan.time, plan.whenLabel, rule),
       round: round + 1,
     };
     if (choice === 'keep_going_shorter') next.variant = 'shorter';
@@ -115,6 +115,11 @@ export function TrialCheckin({ state, update, go }: ScreenProps) {
         update(record(choice));
         go('pick_strategy');
         return;
+      case 'pause':
+        // No new plan: This week offers "Plan the next round" whenever the parent is ready.
+        update(record(choice));
+        go('this_week');
+        return;
       case 'rhythm':
         // The weekly rhythm starts with the weekly check-in (still to build, session 5).
         update({ ...record(choice), phase: 'weekly' });
@@ -150,7 +155,8 @@ export function TrialCheckin({ state, update, go }: ScreenProps) {
 
   return (
     <section>
-      <h1>{c.title}</h1>
+      <h1>{round === 2 ? c.round2_title : c.title}</h1>
+      {round === 2 && <p>{c.round2_intro}</p>}
 
       <fieldset class="group">
         <legend>{c.result_question}</legend>

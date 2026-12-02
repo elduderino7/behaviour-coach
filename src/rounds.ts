@@ -9,7 +9,14 @@ export type NextOption =
   | 'change_time'
   | 'change'
   | 'other_skill'
-  | 'rhythm';
+  | 'rhythm'
+  | 'pause';
+
+/**
+ * The weekly check-in isn't built yet (session 5). Until it is, the weekly
+ * rhythm isn't offered, so no check-in leads to an unfinished screen.
+ */
+export const WEEKLY_RHYTHM_AVAILABLE = false;
 export type MessageKey =
   | 'better_time'
   | 'not_started'
@@ -30,6 +37,8 @@ export interface NextStepInput {
   skill: string;
   /** Hard rounds with this skill immediately before this one, in a row. */
   hardRoundsInARowWithSkill: number;
+  /** Defaults to WEEKLY_RHYTHM_AVAILABLE. */
+  weeklyAvailable?: boolean;
 }
 
 export interface NextStep {
@@ -58,8 +67,10 @@ function step(
   message: MessageKey,
 ): NextStep {
   const options = [recommended, ...others.filter((o) => o !== recommended)];
-  // From round 2, the weekly rhythm is always offered (never pre-selected unless recommended).
-  if (input.round >= 2 && !options.includes('rhythm')) options.push('rhythm');
+  // From round 2, the weekly rhythm is always offered (never pre-selected unless
+  // recommended), and the parent can pause after finishing a round.
+  if (input.round >= 2 && weekly(input) && !options.includes('rhythm')) options.push('rhythm');
+  if (input.round >= 2) options.push('pause');
   const because =
     input.easier !== undefined
       ? ({ kind: 'easier', value: input.easier } as const)
@@ -67,8 +78,10 @@ function step(
   return { recommended, options, message, because };
 }
 
+const weekly = (input: NextStepInput) => input.weeklyAvailable ?? WEEKLY_RHYTHM_AVAILABLE;
+
 function readyMore(input: NextStepInput, message: MessageKey): NextStep {
-  if (input.round >= 3) {
+  if (input.round >= 3 && weekly(input)) {
     return step(input, 'rhythm', ['keep_going', 'other_skill', 'change'], message === 'ok' ? 'ok' : 'ready_more_rhythm');
   }
   return step(input, 'keep_going', ['change', 'other_skill'], message);

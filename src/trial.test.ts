@@ -6,7 +6,9 @@ import {
   fromIso,
   iso,
   makePlan,
+  nextRoundDays,
   practiceRrule,
+  startsToday,
   trialDays,
 } from './trial';
 
@@ -93,5 +95,49 @@ describe('daysDone', () => {
   it('counts only ticks on planned days', () => {
     const plan = makePlan([D('2026-11-17'), D('2026-11-18'), D('2026-11-19')], '17:00', 'x', 'any');
     expect(daysDone(plan, ['2026-11-16', '2026-11-17', '2026-11-19'])).toBe(2);
+  });
+});
+
+describe('next rounds start on the check-in day (3 + 3, Tim 2 Dec 2026)', () => {
+  const at = (s: string, hhmm: string) => {
+    const d = D(s);
+    const [h, m] = hhmm.split(':').map(Number);
+    d.setHours(h, m);
+    return d;
+  };
+
+  it('starts today when the practice time is still ahead', () => {
+    expect(startsToday(at('2026-11-19', '16:30'), 'any', '17:00')).toBe(true);
+    expect(isoAll(nextRoundDays(at('2026-11-19', '16:30'), 'any', '17:00'))).toEqual([
+      '2026-11-19', '2026-11-20', '2026-11-21',
+    ]);
+  });
+
+  it('starts tomorrow when the practice time has passed', () => {
+    expect(startsToday(at('2026-11-19', '17:00'), 'any', '17:00')).toBe(false);
+    expect(isoAll(nextRoundDays(at('2026-11-19', '21:00'), 'any', '17:00'))[0]).toBe('2026-11-20');
+  });
+
+  it('school days: never starts on a weekend, skips it in between', () => {
+    // 2026-11-21 is a Saturday.
+    expect(isoAll(nextRoundDays(at('2026-11-21', '09:00'), 'school', '17:00'))).toEqual([
+      '2026-11-23', '2026-11-24', '2026-11-25',
+    ]);
+    // Thursday morning: Thu, Fri, Mon.
+    expect(names(nextRoundDays(at('2026-11-19', '09:00'), 'school', '17:00'))).toBe('Thu Fri Mon');
+  });
+
+  it('round 1 then round 2 gives six practice days in a row', () => {
+    const r1 = trialDays(at('2026-11-15', '20:00'), 'any');
+    const checkin = checkinDateFor(r1);
+    const r2 = nextRoundDays(at(iso(checkin), '16:30'), 'any', '17:00');
+    expect(isoAll([...r1, ...r2])).toEqual([
+      '2026-11-16', '2026-11-17', '2026-11-18', '2026-11-19', '2026-11-20', '2026-11-21',
+    ]);
+  });
+
+  it('dayList says "Today" when given the word', () => {
+    const words = { today: 'Today', tomorrow: 'Tomorrow', and: ' and ', weekdays: weekdayName };
+    expect(dayList(['2026-11-16', '2026-11-17', '2026-11-18'], MON, words)).toBe('Today, Tomorrow and Wed');
   });
 });

@@ -25,6 +25,8 @@ export interface CheckinContent {
   title: string;
   notes: string;
   duration_minutes: number;
+  /** The check-in reminder comes this long before the practice time, so the next round can start the same day. */
+  minutes_before_practice?: number;
 }
 
 function at(isoDate: string, hhmm: string): Date {
@@ -54,7 +56,7 @@ export function planEvents(
       id: 'checkin',
       title: checkin.title,
       description: checkin.notes,
-      start: at(plan.checkinDate, plan.time),
+      start: new Date(at(plan.checkinDate, plan.time).getTime() - (checkin.minutes_before_practice ?? 0) * 60_000),
       durationMinutes: checkin.duration_minutes,
     },
   ];

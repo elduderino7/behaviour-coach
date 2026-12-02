@@ -91,3 +91,12 @@ Implementation notes: on Android the calendar step uses Google Calendar links, a
 ### 2026-12-02: everyday tone, not forced positivity (decided by Tim)
 
 The wording rule (CLAUDE.md rule 6, wording principle 5 in `docs/checkin-tailoring.md`) no longer bans words like "hard", "didn't work" or "missed a day". They're allowed where people would naturally say them, as long as the text never judges, never counts what wasn't done, and follows a hard word with normalising or a next step. Reason: text that steers around everyday words sounds forced, and forced reassurance is less believable; the overall tone stays warm and positive. Feeling judged remains the barrier this guards against, so the "What would make the next round easier?" row above still holds: options stay as fixes the parent can choose.
+
+### 2026-12-02: 3 + 3 days, pause, forgotten ticks (decided by Tim)
+
+| Journey step | Feature | Barrier it addresses / ingredient it uses | Evidence (short) |
+| --- | --- | --- | --- |
+| Round check-in | Next round starts the same day as the check-in (3 + 3 days, no gap day); check-in reminder just before the practice time | Momentum lost between rounds; a gap day breaks the new habit early | Habit formation depends on repetition in a stable context (Lally et al. 2010); implementation intentions (Gollwitzer & Sheeran 2006) |
+| Round check-in | "Pause here for now" from round 2, with "Plan the next round" on This week | Parents who stop feel they've failed and don't come back | Koerting et al. 2013 (catch-up and flexibility help); rule 6 |
+| This week | Tick a forgotten day of the current round | Check-in pre-selection wrong when a tick was forgotten, which can feel like being marked down | Rule 6; accuracy of self-monitoring |
+| Round check-in | Weekly rhythm not offered until the weekly check-in exists | A choice that leads to an unfinished screen | Friend-test readiness |

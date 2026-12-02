@@ -26,7 +26,9 @@ describe('planEvents', () => {
     expect(checkin.title).toBe(ev.trial_checkin.title);
     expect(checkin.rrule).toBeUndefined();
     expect(checkin.start.getDate()).toBe(25);
-    expect(checkin.start.getHours()).toBe(17);
+    // 30 minutes before the practice time, so the next round can start that evening.
+    expect(checkin.start.getHours()).toBe(16);
+    expect(checkin.start.getMinutes()).toBe(30);
   });
 });
 
@@ -37,7 +39,7 @@ describe('buildIcs', () => {
     expect(ics.match(/BEGIN:VEVENT/g)).toHaveLength(2);
     expect(ics).toContain('DTSTART;TZID=Europe/Madrid:20261120T170000');
     expect(ics).toContain('RRULE:FREQ=WEEKLY;BYDAY=FR,MO,TU;COUNT=3');
-    expect(ics).toContain('DTSTART;TZID=Europe/Madrid:20261125T170000');
+    expect(ics).toContain('DTSTART;TZID=Europe/Madrid:20261125T163000');
     expect(ics.match(/RRULE/g)).toHaveLength(1);
     expect(ics.match(/TRIGGER:PT0M/g)).toHaveLength(2);
   });
