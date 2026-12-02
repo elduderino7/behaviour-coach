@@ -7,7 +7,7 @@
     "title": "A coach for everyday family life",
     "body": [
       "Most parents have days when nothing seems to work. That's normal, and it doesn't mean anything is wrong with your parenting.",
-      "This coach shares a few practical skills, one week at a time, that help many families feel calmer. It's for any parent or carer of a child aged 4 to 16.",
+      "This coach shares a few practical skills, a few minutes at a time, that help many families feel calmer. It's for any parent or carer of a child aged 4 to 16.",
       "Everything you enter stays on this phone. Nobody else sees it, including us."
     ],
     "not_this": "This is not therapy and doesn't diagnose anything. If there is violence at home, a child at risk of harm, or you're in crisis, please use Help instead.",
@@ -62,9 +62,9 @@
     "skip": "Skip for now. You can set these up later in Settings."
   },
   "this_week": {
-    "practice_title": "Your practice this week",
+    "practice_title": "Your practice",
     "tick_label": "I practised today",
-    "tick_note": "Tick the days you practise. It's just for you, and it fills in your check-in. Missing days is normal.",
+    "tick_note": "Tick the days you practise. It's just for you, and it fills in your check-in. Missing a day is normal.",
     "days_display": "Practised on {n} days this week",
     "already_doing": {
       "button": "I already do this",
@@ -177,7 +177,7 @@
     },
     "pick_strategy": {
       "progress": "Step 2 of 3",
-      "title": "Pick a skill to practise this week",
+      "title": "Pick a skill to try",
       "intro": "Each one takes a few minutes a day. You can try the others later.",
       "options": [
         "m1_special_time",
@@ -261,7 +261,7 @@
       },
       {
         "value": "none",
-        "label": "Haven't started yet"
+        "label": "Didn't get to it this time"
       }
     ],
     "easier_question": "What would make the next round easier?",
@@ -291,18 +291,18 @@
         "label": "It went well, I'm ready for more"
       }
     ],
-    "easier_note": "Most parents adjust something after their first rounds.",
+    "easier_note": "Most parents find something tricky at first. Small changes help.",
     "easier_skip": "Skip",
     "next_title": "What next?",
     "recommended_label": "Suggested",
     "messages": {
       "better_time": "Finding the right moment is the hardest part. Let's try another one.",
-      "not_started": "Getting started is often the trickiest bit. A different time can make it easier.",
+      "not_started": "That happens a lot, especially at the start. A different time often makes it easier.",
       "two_hard": "Some skills fit some families better. Another one might click more easily right now.",
       "shorter": "Shorter counts. A small version done often works better than a long one done rarely.",
       "pushback": "Pushback is common at the start. The tips for that are at the top this round.",
       "natural": "It feels odd at first for most parents. The example is at the top this round to borrow from.",
-      "ready_more": "Nice. A few more tries make it feel natural.",
+      "ready_more": "Nice. A few more days and it starts to feel like a habit.",
       "ready_more_rhythm": "You've got a rhythm going. A weekly plan could be a good next step.",
       "ok": "Thanks. Here's a suggestion for the next round."
     },

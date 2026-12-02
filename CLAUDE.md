@@ -41,7 +41,7 @@ One coherent rhythm for the parent: **about 5 minutes once a week** (check in, s
    - After the fast start, the app always opens on This week. The temporary test menu only appears from the second time the app is opened, never during the first run.
 3. **This week** (home screen): the plan sentence at the top, a "How did it go?" button from the check-in date, the module in short or full version, a daily "I practised today" tick with "Practised on N of M days" (no streaks). Still to build: learning style (`display_modes`), "I already do this", Share with a practice partner.
 4. **Round check-ins** (`experience.json > trial_checkin`, spec `docs/checkin-tailoring.md`). Each round is 3 sessions plus a 2-minute check-in; round 1 is the fast-start trial, so its check-in (day 4) is the first time tailoring starts. Onboarding stays untouched.
-   - **How did this round go?** Did it every time / some of the time / Haven't started yet, pre-selected from the ticks.
+   - **How did this round go?** Did it every time / some of the time / Didn't get to it this time, pre-selected from the ticks.
    - **What would make the next round easier?** A better time · A shorter version · Ideas for when my child (teen) pushes back · Feeling more natural saying it · Ready for more. Skippable.
    - (Part 2, to build) at most one tailoring question, chosen by journey position.
    - **What next?** from `roundNextStep` (`src/rounds.ts`), recommended first with a "Because you said: …" tag. Keep going (3 more days) · shorter version · different time (back to step 3) · different skill · from round 2 "Move to a weekly rhythm". Hard twice in a row with one skill → a different skill is suggested. Special time 4–9 still offers the 10-minute version once after round 1.

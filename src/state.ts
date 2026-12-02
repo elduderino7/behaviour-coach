@@ -39,7 +39,7 @@ export interface AppState {
   short: boolean;
   /** The 3-day trial from the fast start (or a re-planned one). */
   trial?: PracticePlan;
-  /** "Keep going": 4 more days, ending in the first weekly check-in. */
+  /** Legacy (before 25 Nov 2026): the old "Keep going" plan of 4 more days. Older saved data only. */
   followUp?: PracticePlan;
   phase?: Phase;
   /** Answers from the first day-4 check-in format (older saved data). */

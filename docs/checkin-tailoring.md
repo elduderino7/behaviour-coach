@@ -31,7 +31,7 @@ Every round check-in has the same two core questions, then at most one tailoring
 
 ```
 How did this round go?                                    [round_checkin.result_question]
-( Did it every time )  ( Did it some of the time )  ( Haven't started yet )
+( Did it every time )  ( Did it some of the time )  ( Didn't get to it this time )
                                                           pre-selected from the ticks
 What would make the next round easier?                    [round_checkin.easier_question]
 ( A better time of day )
@@ -39,7 +39,7 @@ What would make the next round easier?                    [round_checkin.easier_
 ( Ideas for when my child pushes back )
 ( Feeling more natural saying it )
 ( It went well, I'm ready for more )
-Most parents adjust something after their first rounds.   [round_checkin.easier_note]
+Most parents find something tricky at first. Small changes help.   [round_checkin.easier_note]
 
 [one tailoring question, if the picker returns one]       (section 2)
 
@@ -48,7 +48,7 @@ What next?                                                [next step, recommende
 
 - **Result** is pre-selected from the ticks: all sessions ticked → `all`, some → `some`, none → `none`. The parent can change it. Store the tick count too (`daysDone`), as today.
 - This replaces the old "How did it go?" (Better than I expected / OK / Hard). The obstacle answer carries the same information and also says what to change. Keep the old `feeling` field optional in state so earlier saved check-ins still load.
-- **Easier** is single choice and skippable. "Haven't started yet" still asks it (the answer is most useful exactly then).
+- **Easier** is single choice and skippable. "Didn't get to it this time" still asks it (the answer is most useful exactly then).
 - For teens (10–16) the pushback option reads "Ideas for when my teen pushes back".
 
 ### Next step: `roundNextStep(input)` (pure function, unit-tested)
@@ -79,7 +79,7 @@ Tests: one per table row, plus "hard twice" winning over `better_time`, plus ski
 | id | Question | Options / input | What it changes, visibly and soon |
 | --- | --- | --- | --- |
 | `best_moment` | When did it work best? | The `when_options` chips, "Another time…", "Not sure yet" | Pre-selects the chip when the parent tries a different time or plans the next round |
-| `hardest_moment` | Which part of the day would you most like to go more smoothly? | Mornings · Getting out the door · Homework · Screens · Bedtime · Between siblings | A situation tip on This week for praise and staying calm, a "pick a calmer moment" tip for special time; pre-selects `difficulties` = routines at rhythm start for mornings, out the door, homework and bedtime |
+| `hardest_moment` | Which part of the day is hardest right now? | Mornings · Getting out the door · Homework · Screens · Bedtime · Between siblings | A situation tip on This week for praise and staying calm, a "pick a calmer moment" tip for special time; pre-selects `difficulties` = routines at rhythm start for mornings, out the door, homework and bedtime |
 | `child_loves` | What does your child love doing with you? (teen: "What does your teen enjoy doing with you?") | Short text, up to 80 characters | "Ideas from you: …" on the special time screen; later the reward ideas in module 4 |
 | `minutes` | On a normal day, how much time feels realistic? | About 2 minutes · About 5 minutes · 10 minutes or more | 2 → next round uses `trial.shorter` and modules open short; 5 → short; 10 → full version |
 | `energy` | How much energy have you had for this week? | 5 steps: Very little · Little · Some · Quite a lot · Plenty | 1–2 → "Tough weeks are common. Want a 2-minute reset for yourself first?" (yes = staying calm is offered as the next skill or pulled forward in the plan); low twice in a row → a gentle "Support for you" card linking to Help |
@@ -158,7 +158,7 @@ Like the rest of the test menu, it only shows from the second app open and must 
       "ask_if": { "result": ["all", "some"] }
     },
     "hardest_moment": {
-      "text": "Which part of the day would you most like to go more smoothly?",
+      "text": "Which part of the day is hardest right now?",
       "why": "We'll use it for your tips and examples.",
       "options": [
         { "value": "mornings", "label": "Mornings", "lower": "mornings" },
@@ -264,7 +264,7 @@ Like the rest of the test menu, it only shows from the second app open and must 
 "result_options": [
   { "value": "all", "label": "Did it every time" },
   { "value": "some", "label": "Did it some of the time" },
-  { "value": "none", "label": "Haven't started yet" }
+  { "value": "none", "label": "Didn't get to it this time" }
 ],
 "easier_question": "What would make the next round easier?",
 "easier_question_weekly": "What would make next week easier?",
@@ -275,15 +275,15 @@ Like the rest of the test menu, it only shows from the second app open and must 
   { "value": "natural", "label": "Feeling more natural saying it" },
   { "value": "ready_more", "label": "It went well, I'm ready for more" }
 ],
-"easier_note": "Most parents adjust something after their first rounds.",
+"easier_note": "Most parents find something tricky at first. Small changes help.",
 "messages": {
   "better_time": "Finding the right moment is the hardest part. Let's try another one.",
-  "not_started": "Getting started is often the trickiest bit. A different time can make it easier.",
+  "not_started": "That happens a lot, especially at the start. A different time often makes it easier.",
   "two_hard": "Some skills fit some families better. Another one might click more easily right now.",
   "shorter": "Shorter counts. A small version done often works better than a long one done rarely.",
   "pushback": "Pushback is common at the start. The tips for that are at the top this round.",
   "natural": "It feels odd at first for most parents. The example is at the top this round to borrow from.",
-  "ready_more": "Nice. A few more tries make it feel natural.",
+  "ready_more": "Nice. A few more days and it starts to feel like a habit.",
   "ready_more_rhythm": "You've got a rhythm going. A weekly plan could be a good next step.",
   "ok": "Thanks. Here's a suggestion for the next round."
 },

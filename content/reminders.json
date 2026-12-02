@@ -4,8 +4,8 @@
   "locale": "en",
   "description": "Optional reminders without the app sending anything itself: a calendar file (.ics) built on the phone, or on Android a Google Calendar link the parent taps. The calendar app sends the reminders.",
   "offer_when": [
-    "Fast start step 3: practice series (2–5 sessions) + day-4 check-in",
-    "Day-4 check-in, \"Keep going\": 4 more sessions + first weekly check-in",
+    "Fast start step 3: round 1, a practice series (3 sessions, 2–5 if changed) + a check-in the day after",
+    "Each round check-in that continues: 3 more sessions + the next round check-in",
     "Any time from Settings"
   ],
   "events": {
