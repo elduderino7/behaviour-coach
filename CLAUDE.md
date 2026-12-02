@@ -28,6 +28,17 @@ Every feature exists for a reason documented in `docs/design-rationale.md`. Don'
    - `src/discretion.test.ts` checks every calendar text in the content files. New outside-facing text needs a check there too.
 9. **Every deviation is written down.** Any time the app, or the way it is built and hosted, departs from these rules (or from the design rationale), record it in the ethical deviation log `docs/ethical-deviation-log.md` before or with the change: what, which rule, why, how the risk is reduced, who decided and when, and when to look at it again. Never deviate silently.
 
+### Visual guidelines ("calm notebook", `docs/visual-design.md`, Tim, 2 Dec 2026)
+
+Check every new screen and component against these:
+1. **One thing per screen.** One job and one filled (primary) button per screen. Check-in questions come one at a time.
+2. **The practice is the hero.** Home opens on today's practice and the tick. Example, tips and "why" follow below.
+3. **Paper, ink and a highlighter.** Flat surfaces, hairline dividers, no shadows, no decorative gradients, no photos or illustrations of children. Moss green is for actions. Yellow is only for what the parent did or chose.
+4. **Evidence in the margin.** "Why this works", "Because you said" and short coach remarks are margin notes in the serif italic.
+5. **Never behind.** No red outside Help, no empty "missed" marks, no counts of what wasn't done. A day not ticked looks exactly like a day still to come.
+6. **Readable when tired.** 18 px body text, lines under 60 characters, tap targets of at least 48 px (44 for small links), WCAG AA in light and dark, reduced motion respected.
+7. **Discreet and quiet.** Neutral app name and icon, no pop-ups. One moment of motion: the highlighter stroke when a day is ticked.
+
 ## The journey
 
 One coherent rhythm for the parent: **about 5 minutes once a week** (check in, see next week, plan, share) and **a few minutes most days** (practise with the child, tick the day). The app sends nothing and prompts nothing beyond the calendar entries the parent chose.
@@ -82,6 +93,7 @@ Module 2 has two orders: `example_first` and `explanation_first`. It only matter
 - Vitest unit tests for routing, personal defaults, already-doing, weekly adaptation, welcome-back trigger, and export/import.
 - Hosting: GitHub Pages (static). Base path must match the repo name.
 - Mobile-first, large tap targets, readable contrast, screen-reader labels.
+- Look: tokens (colour, type, shape) only in the two `:root` blocks of `src/styles.css`; no colour values elsewhere. Fonts are bundled in `public/fonts/` (Atkinson Hyperlegible Next and Literata, variable woff2, latin + latin-ext, SIL OFL with each family's `OFL.txt`), declared with `@font-face` and precached by the service worker (`woff2` in `workbox.globPatterns`). They add 172 KB to the first load; nothing is fetched from another host.
 
 ## Working style
 
@@ -102,3 +114,4 @@ Module 2 has two orders: `example_first` and `explanation_first`. It only matter
 - (2026-11-25) Check-in tailoring, part 1 of 5 (`docs/checkin-tailoring.md`, moved into docs/): round check-in replaces the day-4 questions (result pre-selected from ticks + "What would make the next round easier?"), `roundNextStep` in `src/rounds.ts` with a test per table row, messages, "Because you said" tag, rounds of 3 days that repeat (`plan.round`, `roundCheckins`; old saved check-ins still load), shorter version (`trial.shorter`) in calendar and This week, pushback/natural focus on This week. Discretion tests now cover `trial.shorter` and check with dummy markers that no answer reaches calendar text. 85 tests. "Move to a weekly rhythm" opens the weekly check-in placeholder. Next evening: part 4 (test menu previews), then part 2 (question bank and picker), part 3 (Your answers, reminder time), part 5 (weekly, needs session 5). Special time's "Missed a day? That's normal." stays (Tim, 25 Nov; logged as A8).
 - (2026-12-02) Tone rule relaxed (Tim): everyday words like "hard" or "missed a day" are fine where people would naturally say them, never judging, never counting what wasn't done, always followed by normalising or a next step (rule 6, wording principle 5 in `docs/checkin-tailoring.md`, writing rules in `modules.json`). A8 closed as a result. Next evening: part 4 (test menu previews).
 - (2026-12-02) Language check against the relaxed tone rule ("Didn't get to it this time", week wording fitted to 3-day rounds). 3 + 3 days: later rounds start on the check-in day when the practice time is still ahead; check-in reminder 30 min before practice. Round 2 check-in "Two rounds done" with "Pause here for now"; weekly rhythm hidden until the weekly check-in is built; This week shows "Plan the next round" between rounds and lets the parent tick a forgotten day. 94 tests. Next: part 2 for round 1 and 2 (child_loves, hardest_moment, best_moment, situation tips, Ideas from you), then part 3 (Your answers) with the test menu's skip-a-day and question previews.
+- (2026-12-02) Visual design "calm notebook" (docs/visual-design.md), part 1 of 6: new paper/ink/moss/highlighter tokens in light and dark (old variable names replaced), bundled fonts (172 KB, offline, CSP unchanged), base type scale for headings, 24 px side padding, moss focus ring, neutral draft tag, reduced motion respected. Visual guidelines added under the rules. Next evening: part 2 (components). Check-in tailoring part 2 (round 1 and 2 questions) is still waiting too: ask Tim which comes first.

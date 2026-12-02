@@ -1,60 +1,130 @@
 /*
-  Palette "Periwinkle + mint": a medium-saturation periwinkle blue as the main
-  colour (engaging but not alarming), a fresh mint for small positive
-  highlights, and a soft periwinkle tint for selected states. Text is never
-  pure black or pure white. All text pairs meet WCAG AA (most AAA).
+  Visual design "calm notebook" (docs/visual-design.md, Tim, 2 Dec 2026):
+  paper, ink and a highlighter. Moss is for actions; the highlighter only for
+  what the parent did or chose. Colour values live only in the two token
+  blocks below. Fonts are bundled with the app (public/fonts, SIL OFL), never
+  loaded from another host (rule 1).
 */
+
+/* Atkinson Hyperlegible Next: variable, one file per subset covers 400-700. */
+@font-face {
+  font-family: 'Atkinson Hyperlegible Next';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/atkinson-hyperlegible-next/atkinson-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Atkinson Hyperlegible Next';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/atkinson-hyperlegible-next/atkinson-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Literata: variable, 400-600 upright and 400 italic. */
+@font-face {
+  font-family: 'Literata';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('/fonts/literata/literata-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Literata';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('/fonts/literata/literata-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Literata';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/literata/literata-italic-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Literata';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/literata/literata-italic-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 :root {
-  --bg: #f5f6fc;           /* off-white with a hint of periwinkle */
-  --surface: #ffffff;
-  --soft: #e2e6fa;         /* selected states, gentle bands */
-  --soft-text: #24306b;    /* 9.9:1 on soft */
-  --primary: #4a5fc1;      /* main colour: periwinkle */
-  --primary-text: #ffffff; /* 5.7:1 on primary */
-  --text: #1d2140;         /* 14.5:1 on bg */
-  --muted: #4e5478;        /* 6.8:1 on bg */
-  --accent: #4a5fc1;       /* links, outlines, focus: 5.3:1 on bg */
-  --border: #d8dcee;
-  --highlight: #d3f1ea;    /* mint, for small positive moments */
-  --highlight-text: #11574a; /* 7.1:1 on mint */
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  /* Colour: light */
+  --paper: #F6F7F4;        /* page background */
+  --surface: #FFFFFF;      /* cards and lists */
+  --ink: #1E2B27;          /* text, 13.7:1 on paper */
+  --ink-soft: #3D4C47;     /* secondary body text, 8.4:1 */
+  --pencil: #556660;       /* notes and labels, 5.7:1 on paper, 6.1:1 on surface */
+  --line: #D9E0DA;         /* hairlines and card borders (decorative) */
+  --control: #7B8A84;      /* radio rings and chevrons, 3.6:1 on surface */
+  --moss: #2F5F4F;         /* buttons, links, focus, selected rings, 6.8:1 on paper */
+  --on-moss: #FFFFFF;      /* 7.3:1 */
+  --sage: #E4EEE8;         /* selected rows, tags; moss text on it 6.2:1 */
+  --mark: #E1E6E2;         /* neutral day marks, draft tag */
+  --highlighter: #F5D76E;  /* done and chosen only; ink on it 10.4:1 */
+  --on-highlighter: #1E2B27; /* the same dark ink in both modes */
+
+  /* Type */
+  --font-body: 'Atkinson Hyperlegible Next', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Literata', Georgia, 'Times New Roman', serif;
+
+  /* Shape */
+  --radius-tag: 6px;
+  --radius-cell: 8px;
+  --radius-list: 16px;
+  --radius-card: 20px;
+  --radius-pill: 999px;
+
+  font-family: var(--font-body);
   font-size: 18px;
-  line-height: 1.5;
-  color: var(--text);
-  background: var(--bg);
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--paper);
   -webkit-text-size-adjust: 100%;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    /* Deep ink-blue instead of pure black (less glare and halation). */
-    --bg: #12141f;
-    --surface: #1b1e2e;
-    --soft: #262c55;
-    --soft-text: #dde2fb;    /* 10.4:1 */
-    --primary: #8c9df0;      /* lighter periwinkle so it doesn't glow */
-    --primary-text: #121633; /* 6.9:1 */
-    --text: #e6e8f4;         /* 15:1 */
-    --muted: #a9aecb;        /* 8.4:1 */
-    --accent: #8c9df0;       /* 6.4:1 on surface */
-    --border: #30354d;
-    --highlight: #173e36;
-    --highlight-text: #7edcc6; /* 7.3:1 */
+    --paper: #131A17;
+    --surface: #1B2420;
+    --ink: #E8EEEA;        /* 13.5:1 on surface */
+    --ink-soft: #C4D0CA;   /* 11.1:1 on paper */
+    --pencil: #A6B5AE;     /* 7.5:1 on surface */
+    --line: #2C3833;
+    --control: #7F918A;    /* 4.8:1 on surface */
+    --moss: #8CC4AE;       /* 8.9:1 on paper */
+    --on-moss: #102019;    /* 8.6:1 */
+    --sage: #22352D;       /* ink on it 11.1:1 */
+    --mark: #33403B;
+    --highlighter: #E9C95B; /* dark ink text on it, 9.1:1 */
+    --on-highlighter: #1E2B27;
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
-  background: var(--bg);
+  background: var(--paper);
 }
 
 .app {
   max-width: 34rem;
   margin: 0 auto;
   min-height: 100vh;
-  padding: env(safe-area-inset-top) 16px calc(16px + env(safe-area-inset-bottom));
+  padding: env(safe-area-inset-top) 24px calc(24px + env(safe-area-inset-bottom));
 }
 
 .topbar {
@@ -65,16 +135,19 @@ body {
   gap: 12px;
 }
 
-.app-name { font-weight: 600; color: var(--muted); }
+.app-name { font-weight: 600; color: var(--pencil); }
 
-h1 { font-size: 1.6rem; line-height: 1.25; margin: 0.5rem 0 1rem; }
+/* Type scale (docs/visual-design.md): Literata for headings, Atkinson for text. Sentence case, no all-caps. */
+h1 { font-family: var(--font-serif); font-size: 30px; line-height: 38px; font-weight: 600; margin: 8px 0 16px; }
+p, li { max-width: 60ch; }
+input[type='time'], .tabular { font-variant-numeric: tabular-nums; }
 
-.note { color: var(--muted); font-size: 0.95rem; }
+.note { color: var(--pencil); font-size: 0.95rem; }
 
 button { font: inherit; cursor: pointer; }
 
-button:focus-visible, a:focus-visible, summary:focus-visible {
-  outline: 3px solid var(--accent);
+:focus-visible {
+  outline: 3px solid var(--moss);
   outline-offset: 2px;
 }
 
@@ -85,8 +158,8 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
   margin-top: 1.5rem;
   border: 0;
   border-radius: 12px;
-  background: var(--primary);
-  color: var(--primary-text);
+  background: var(--moss);
+  color: var(--on-moss);
   font-weight: 600;
 }
 
@@ -94,10 +167,10 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
   min-height: 44px;
   min-width: 72px;
   padding: 0 16px;
-  border: 2px solid var(--accent);
+  border: 2px solid var(--moss);
   border-radius: 999px;
   background: var(--surface);
-  color: var(--accent);
+  color: var(--moss);
   font-weight: 600;
 }
 
@@ -106,7 +179,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
   padding: 0;
   border: 0;
   background: none;
-  color: var(--accent);
+  color: var(--moss);
   font-weight: 600;
 }
 
@@ -115,12 +188,13 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
 .draft-label {
   display: inline-block;
   margin: 0;
-  padding: 2px 10px;
-  border-radius: 999px;
-  background: var(--highlight);
-  color: var(--highlight-text);
-  font-size: 0.8rem;
-  font-weight: 600;
+  padding: 0 8px;
+  border-radius: var(--radius-tag);
+  background: var(--mark);
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 400;
 }
 
 .contacts { list-style: none; padding: 0; margin: 1rem 0; }
@@ -133,31 +207,31 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
   gap: 12px;
   min-height: 56px;
   padding: 10px 16px;
-  border: 2px solid var(--accent);
+  border: 2px solid var(--moss);
   border-radius: 12px;
   background: var(--surface);
-  color: var(--text);
+  color: var(--ink);
   text-decoration: none;
 }
 .call-label { font-weight: 600; }
-.call-number { color: var(--accent); font-weight: 700; white-space: nowrap; }
+.call-number { color: var(--moss); font-weight: 700; white-space: nowrap; }
 .contacts .note { margin: 4px 4px 0; }
 
 .dev-menu {
   margin-top: 3rem;
   padding: 12px 16px;
-  border: 1px dashed var(--border);
+  border: 1px dashed var(--line);
   border-radius: 12px;
   font-size: 0.9rem;
-  color: var(--muted);
+  color: var(--pencil);
 }
 .dev-menu summary { min-height: 44px; display: flex; align-items: center; }
 .dev-menu ul { list-style: none; padding: 0; margin: 0; }
 .dev-menu [aria-current='page'] { text-decoration: underline; }
 
-h2 { font-size: 1.15rem; margin: 1.5rem 0 0.5rem; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+h2 { font-family: var(--font-serif); font-size: 22px; line-height: 30px; font-weight: 600; margin: 28px 0 8px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
-.progress { margin: 0; color: var(--accent); font-size: 0.9rem; font-weight: 600; }
+.progress { margin: 0; color: var(--moss); font-size: 0.9rem; font-weight: 600; }
 .note.small { font-size: 0.85rem; margin-top: 1rem; }
 
 /* Big tap targets for answers and options */
@@ -171,33 +245,35 @@ h2 { font-size: 1.15rem; margin: 1.5rem 0 0.5rem; display: flex; align-items: ce
   width: 100%;
   min-height: 56px;
   padding: 14px 16px;
-  border: 2px solid var(--border);
+  border: 2px solid var(--line);
   border-radius: 12px;
   background: var(--surface);
-  color: var(--text);
+  color: var(--ink);
   text-align: left;
   text-decoration: none;
   font-weight: 600;
 }
-.choice:hover { border-color: var(--accent); }
-.choice.quiet { font-weight: 400; color: var(--muted); }
+.choice:hover { border-color: var(--moss); }
+.choice.quiet { font-weight: 400; color: var(--pencil); }
 .choice.selected, .choice[aria-pressed='true'] {
-  border-color: var(--accent);
-  background: var(--soft);
-  color: var(--soft-text);
+  border-color: var(--moss);
+  background: var(--sage);
+  color: var(--ink);
 }
 .card-title { font-weight: 600; }
-.card-body { font-weight: 400; font-size: 0.95rem; color: var(--muted); }
-.choice.selected .card-body, .choice[aria-pressed='true'] .card-body { color: var(--soft-text); }
+.card-body { font-weight: 400; font-size: 0.95rem; color: var(--pencil); }
+.choice.selected .card-body, .choice[aria-pressed='true'] .card-body { color: var(--ink); }
 
 .badge {
   display: inline-block;
-  padding: 2px 10px;
-  border-radius: 999px;
-  background: var(--highlight);
-  color: var(--highlight-text);
-  font-size: 0.8rem;
-  font-weight: 600;
+  padding: 0 8px;
+  border-radius: var(--radius-tag);
+  background: var(--sage);
+  color: var(--moss);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 700;
 }
 
 .group { border: 0; padding: 0; margin: 1.25rem 0; }
@@ -207,26 +283,26 @@ h2 { font-size: 1.15rem; margin: 1.5rem 0 0.5rem; display: flex; align-items: ce
 .chip {
   min-height: 44px;
   padding: 8px 14px;
-  border: 2px solid var(--border);
+  border: 2px solid var(--line);
   border-radius: 999px;
   background: var(--surface);
-  color: var(--text);
+  color: var(--ink);
 }
-.chip[aria-pressed='true'] { border-color: var(--accent); background: var(--soft); color: var(--soft-text); font-weight: 600; }
+.chip[aria-pressed='true'] { border-color: var(--moss); background: var(--sage); color: var(--ink); font-weight: 600; }
 
 .text-input {
   width: 100%;
   min-height: 48px;
   margin-top: 12px;
   padding: 8px 12px;
-  border: 2px solid var(--border);
+  border: 2px solid var(--line);
   border-radius: 10px;
   background: var(--surface);
-  color: var(--text);
+  color: var(--ink);
   font: inherit;
   color-scheme: light dark;
 }
-.text-input:focus { outline: 3px solid var(--accent); outline-offset: 1px; }
+.text-input:focus-visible { outline: 3px solid var(--moss); outline-offset: 2px; }
 .time-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; }
 .text-input.time { width: auto; margin-top: 0; }
 
@@ -234,21 +310,21 @@ h2 { font-size: 1.15rem; margin: 1.5rem 0 0.5rem; display: flex; align-items: ce
   margin-top: 1.5rem;
   padding: 12px 16px;
   border-radius: 12px;
-  background: var(--soft);
-  color: var(--soft-text);
+  background: var(--sage);
+  color: var(--ink);
 }
 .summary p { margin: 0.25rem 0; }
-.summary .note { color: var(--soft-text); }
+.summary .note { color: var(--ink); }
 
 .secondary {
   display: block;
   width: 100%;
   min-height: 52px;
   margin-top: 12px;
-  border: 2px solid var(--accent);
+  border: 2px solid var(--moss);
   border-radius: 12px;
   background: transparent;
-  color: var(--accent);
+  color: var(--moss);
   font-weight: 600;
 }
 
@@ -258,15 +334,15 @@ h2 { font-size: 1.15rem; margin: 1.5rem 0 0.5rem; display: flex; align-items: ce
   margin: 0.75rem 0 0;
   padding: 10px 14px;
   border-radius: 12px;
-  background: var(--soft);
-  color: var(--soft-text);
+  background: var(--sage);
+  color: var(--ink);
   font-weight: 600;
 }
 
 .exercise {
   margin-top: 1rem;
   padding: 4px 16px 12px;
-  border: 2px solid var(--border);
+  border: 2px solid var(--line);
   border-radius: 12px;
   background: var(--surface);
 }
@@ -274,7 +350,7 @@ h2 { font-size: 1.15rem; margin: 1.5rem 0 0.5rem; display: flex; align-items: ce
 .exercise ol { padding-left: 1.25rem; }
 
 .why { margin: 1.5rem 0; }
-.why summary { min-height: 44px; display: flex; align-items: center; color: var(--accent); font-weight: 600; cursor: pointer; }
+.why summary { min-height: 44px; display: flex; align-items: center; color: var(--moss); font-weight: 600; cursor: pointer; }
 
 button:disabled { opacity: 0.45; cursor: not-allowed; }
 
@@ -283,35 +359,39 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 .change-label { margin: 0.5rem 0; font-weight: 600; }
 .chip.day { min-width: 64px; }
 .chip.number { min-width: 52px; font-weight: 600; }
-.summary .link-button { min-height: 36px; color: var(--soft-text); text-decoration: underline; }
+.summary .link-button { min-height: 36px; color: var(--ink); text-decoration: underline; }
 .summary .chip { background: var(--surface); }
-.summary .chip[aria-pressed='true'] { background: var(--primary); color: var(--primary-text); border-color: var(--primary); }
+.summary .chip[aria-pressed='true'] { background: var(--moss); color: var(--on-moss); border-color: var(--moss); }
 
 .tick-box {
   margin-top: 1rem;
   padding: 12px 16px;
   border-radius: 12px;
   background: var(--surface);
-  border: 2px solid var(--border);
+  border: 2px solid var(--line);
 }
 .tick-box .note { margin: 0.5rem 0 0; }
 .tick {
   width: 100%;
   min-height: 52px;
-  border: 2px solid var(--accent);
+  border: 2px solid var(--moss);
   border-radius: 12px;
   background: var(--surface);
-  color: var(--accent);
+  color: var(--moss);
   font-weight: 600;
 }
-.tick[aria-pressed='true'] { background: var(--highlight); color: var(--highlight-text); border-color: var(--highlight-text); }
+.tick[aria-pressed='true'] { background: var(--sage); color: var(--ink); border-color: var(--sage); }
 
 /* "Because you said: …" tag on tailored content */
+/* Margin note: "Because you said", "Why this works", coach remarks. */
 .because {
   display: block;
-  margin: 0.25rem 0 0.5rem;
-  font-size: 0.85rem;
+  margin: 4px 0 8px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 16px;
+  line-height: 24px;
   font-weight: 400;
-  color: var(--highlight-text);
+  color: var(--pencil);
 }
 .choice .because { margin: 0; }
