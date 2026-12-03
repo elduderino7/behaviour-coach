@@ -4,7 +4,7 @@ import { BecauseNote, NavList, NavRow, RadioList } from '../components';
 import type { ScreenProps } from '../App';
 import { isAndroid } from '../calendar';
 import { currentPlan, type AppState, type RoundCheckin } from '../state';
-import { daysDone, iso, makePlan, nextRoundDays, type PracticePlan } from '../trial';
+import { daysDone, iso, makePlan, nextRoundDays, roundDays, type PracticePlan } from '../trial';
 import {
   hardRoundsInARow,
   resultFromTicks,
@@ -31,7 +31,7 @@ export function resultLabel(value: string): string {
 export function TrialCheckin({ state, update, go }: ScreenProps) {
   const plan = currentPlan(state);
   const band: Band = state.ageBand ?? '4-9';
-  const total = plan?.days.length ?? 3;
+  const total = plan ? roundDays(plan).length : 3;
   const done = plan ? daysDone(plan, state.ticks) : 0;
   const [result, setResult] = useState<Result>(resultFromTicks(done, total));
   // undefined = not answered yet; null = skipped.

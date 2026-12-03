@@ -2,7 +2,7 @@ import { useState } from 'preact/hooks';
 import { experience, fill, ui } from '../content';
 import type { ScreenProps } from '../App';
 import { buildIcs, downloadIcs, isAndroid, phoneTimeZone } from '../calendar';
-import { addDays, fromIso, iso, makePlan, nextRoundDays, startsToday, trialDays, type PracticePlan } from '../trial';
+import { addDays, fromIso, iso, makePlan, midRoundSplit, nextRoundDays, startsToday, trialDays, type PracticePlan } from '../trial';
 import { checkinSentence, eventsFor, moduleFor, planSentence, trialContent } from '../planText';
 import { currentPlan, nextRoundNumber } from '../state';
 import { StepProgress } from '../components';
@@ -37,6 +37,8 @@ export function How({ state, update, go }: ScreenProps) {
   const lastCheckin = state.roundCheckins?.[state.roundCheckins.length - 1];
   const newSkill = firstRun || (!midRound && lastCheckin?.choice === 'other_skill');
   const tc = trialContent(state);
+  // During a round, the days already behind stay in the round and only the rest is planned again.
+  const split = midRound ? midRoundSplit(current!, iso(today), state.ticks) : null;
   let plan: PracticePlan | null = null;
   let fromToday = false;
   if (choice !== null) {
@@ -44,12 +46,16 @@ export function How({ state, update, go }: ScreenProps) {
     const rule = (opt?.days ?? 'any') as 'school' | 'any';
     const time = customTime ?? opt?.time ?? otherTime;
     const label = opt?.label ?? otherLabel.trim();
-    fromToday = !firstRun && startsToday(today, 'any', time);
+    fromToday = !firstRun && !split?.todayKept && startsToday(today, 'any', time);
     const days = customDays
       ? customDays.map(fromIso)
-      : !firstRun
-        ? nextRoundDays(today, rule, time)
-        : trialDays(today, rule);
+      : split
+        ? split.todayKept
+          ? trialDays(today, rule, split.remaining)
+          : nextRoundDays(today, rule, time, split.remaining)
+        : !firstRun
+          ? nextRoundDays(today, rule, time)
+          : trialDays(today, rule);
     plan = makePlan(days, time, label, customDays ? 'custom' : rule);
   }
 
@@ -65,7 +71,17 @@ export function How({ state, update, go }: ScreenProps) {
     if (!plan) return;
     const base = {
       // A change of time during a round keeps that round's shorter version and focus.
-      trial: { ...plan, round, ...(midRound ? { variant: current!.variant, focus: current!.focus } : {}) },
+      trial: {
+        ...plan,
+        round,
+        ...(midRound
+          ? {
+              variant: current!.variant,
+              focus: current!.focus,
+              ...(split!.earlier.length ? { earlier: split!.earlier } : {}),
+            }
+          : {}),
+      },
       followUp: undefined,
       phase: 'trial' as const,
       // The fast start always uses the short version; later re-plans keep the parent's choice.

@@ -6,7 +6,9 @@ import {
   fromIso,
   iso,
   makePlan,
+  midRoundSplit,
   nextRoundDays,
+  roundDays,
   practiceRrule,
   startsToday,
   trialDays,
@@ -138,6 +140,45 @@ describe('next rounds start on the check-in day (3 + 3, Tim 2 Dec 2026)', () => 
 
   it('dayList says "Today" when given the word', () => {
     const words = { today: 'Today', tomorrow: 'Tomorrow', and: ' and ', weekdays: weekdayName };
-    expect(dayList(['2026-11-16', '2026-11-17', '2026-11-18'], MON, words)).toBe('Today, Tomorrow and Wed');
+    expect(dayList(['2026-11-16', '2026-11-17', '2026-11-18'], MON, words)).toBe('Today, tomorrow and Wed');
+  });
+});
+
+describe('changing time or days during a round keeps the days behind', () => {
+  const plan = { days: ['2026-11-16', '2026-11-17', '2026-11-18'] };
+
+  it('keeps past days and plans only the rest', () => {
+    expect(midRoundSplit(plan, '2026-11-17', ['2026-11-16'])).toEqual({
+      earlier: ['2026-11-16'],
+      remaining: 2,
+      todayKept: false,
+    });
+  });
+
+  it('keeps today too once it is ticked, so the new days start tomorrow', () => {
+    expect(midRoundSplit(plan, '2026-11-17', ['2026-11-16', '2026-11-17'])).toEqual({
+      earlier: ['2026-11-16', '2026-11-17'],
+      remaining: 1,
+      todayKept: true,
+    });
+  });
+
+  it('keeps an unticked past day, so it can still be ticked later', () => {
+    expect(midRoundSplit(plan, '2026-11-18', []).earlier).toEqual(['2026-11-16', '2026-11-17']);
+  });
+
+  it('plans at least one session', () => {
+    expect(midRoundSplit(plan, '2026-11-20', []).remaining).toBe(1);
+  });
+
+  it('a second change keeps the days from the first one', () => {
+    const changed = { earlier: ['2026-11-16'], days: ['2026-11-18', '2026-11-19'] };
+    expect(midRoundSplit(changed, '2026-11-19', ['2026-11-16']).earlier).toEqual(['2026-11-16', '2026-11-18']);
+  });
+
+  it('ticks on earlier days still count for the check-in', () => {
+    const changed = { earlier: ['2026-11-16'], days: ['2026-11-18', '2026-11-19'] };
+    expect(roundDays(changed)).toEqual(['2026-11-16', '2026-11-18', '2026-11-19']);
+    expect(daysDone(changed, ['2026-11-16', '2026-11-18'])).toBe(2);
   });
 });

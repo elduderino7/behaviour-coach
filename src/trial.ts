@@ -21,6 +21,35 @@ export interface PracticePlan {
   variant?: 'shorter';
   /** What This week shows first this round, from the round check-in's "easier" answer. */
   focus?: 'pushback' | 'natural';
+  /**
+   * Days of this round from before a "Change time or days" during the round.
+   * They still count (ticks, round marks, the check-in) but get no new reminders.
+   */
+  earlier?: string[];
+}
+
+/** All days of the round: earlier days kept from a mid-round change, then the planned ones. */
+export function roundDays(plan: Pick<PracticePlan, 'days' | 'earlier'>): string[] {
+  return [...(plan.earlier ?? []), ...plan.days];
+}
+
+/**
+ * Changing time or days during a round: the days already behind (and today, if
+ * it's ticked) stay part of the round, and only the rest is planned again
+ * (at least one session). `todayKept` means the new days start tomorrow.
+ */
+export function midRoundSplit(
+  plan: Pick<PracticePlan, 'days' | 'earlier'>,
+  today: string,
+  ticks: string[],
+): { earlier: string[]; remaining: number; todayKept: boolean } {
+  const all = roundDays(plan);
+  const earlier = all.filter((d) => d < today || (d === today && ticks.includes(d)));
+  return {
+    earlier,
+    remaining: Math.max(1, all.length - earlier.length),
+    todayKept: earlier.includes(today),
+  };
 }
 
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -119,15 +148,21 @@ export function dayList(
 ): string {
   const now = iso(today);
   const tomorrow = iso(addDays(today, 1));
-  const names = isoDays.map((s) =>
-    s === now && words.today ? words.today : s === tomorrow ? words.tomorrow : words.weekdays[fromIso(s).getDay()],
+  // "Today" and "Tomorrow" start with a capital only at the start of the list.
+  const relative = (word: string, i: number) => (i === 0 ? word : word.toLowerCase());
+  const names = isoDays.map((s, i) =>
+    s === now && words.today
+      ? relative(words.today, i)
+      : s === tomorrow
+        ? relative(words.tomorrow, i)
+        : words.weekdays[fromIso(s).getDay()],
   );
   if (names.length === 1) return names[0];
   return names.slice(0, -1).join(', ') + words.and + names[names.length - 1];
 }
 
-/** Ticked dates that fall within the plan's days. */
-export function daysDone(plan: PracticePlan, ticks: string[]): number {
-  const set = new Set(plan.days);
+/** Ticked dates that fall within the round's days (including earlier days kept from a mid-round change). */
+export function daysDone(plan: Pick<PracticePlan, 'days' | 'earlier'>, ticks: string[]): number {
+  const set = new Set(roundDays(plan));
   return ticks.filter((t) => set.has(t)).length;
 }

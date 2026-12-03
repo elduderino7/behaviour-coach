@@ -4,7 +4,7 @@ import { BecauseNote } from '../components';
 import { CalendarIcon, Check } from '../icons';
 import type { ScreenProps } from '../App';
 import { currentPlan } from '../state';
-import { fromIso, iso } from '../trial';
+import { fromIso, iso, roundDays } from '../trial';
 import { moduleFor, splitExample, trialContent } from '../planText';
 import { easierLabel } from './TrialCheckin';
 
@@ -93,13 +93,15 @@ export function ThisWeek({ state, update, go }: ScreenProps) {
 
   // Where the parent is in the round, and when the next session is.
   const round = plan?.round ?? 1;
-  const dayIndex = plan ? plan.days.indexOf(today) : -1;
+  // The whole round, including days kept from a "Change time or days" during it.
+  const days = plan ? roundDays(plan) : [];
+  const dayIndex = days.indexOf(today);
   const next = plan && !between ? plan.days.find((d) => d >= today) : undefined;
   const when = plan?.whenLabel.toLowerCase() ?? '';
   const whenLine = next
     ? (next === today ? fill(t.today_when, { when }) : fill(t.day_when, { day: ui.weekdays[fromIso(next).getDay()], when })).trim()
     : '';
-  const hasPast = !!plan && !between && plan.days.some((d) => d < today && !state.ticks.includes(d));
+  const hasPast = !!plan && !between && days.some((d) => d < today && !state.ticks.includes(d));
 
   const ex = splitExample(band.example);
   const exampleText = (
@@ -141,7 +143,7 @@ export function ThisWeek({ state, update, go }: ScreenProps) {
       {plan && !between && (
         <p class="round-label">
           {dayIndex >= 0
-            ? fill(t.round_label, { round, day: dayIndex + 1, total: plan.days.length })
+            ? fill(t.round_label, { round, day: dayIndex + 1, total: days.length })
             : fill(t.round_label_short, { round })}
         </p>
       )}
@@ -177,7 +179,7 @@ export function ThisWeek({ state, update, go }: ScreenProps) {
         )}
 
         {plan && !between && (
-          <RoundMarks days={plan.days} today={today} ticks={state.ticks} onToggle={toggleDay} />
+          <RoundMarks days={days} today={today} ticks={state.ticks} onToggle={toggleDay} />
         )}
         {hasPast && <p class="note">{t.tick_past_label}</p>}
 
