@@ -210,6 +210,11 @@ export function ThisWeek({ state, update, go }: ScreenProps) {
           </p>
         )
       )}
+      {plan && !between && !checkinDue && (
+        <button type="button" class="link-button centred" onClick={() => go('how')}>
+          {t.change_plan}
+        </button>
+      )}
 
       {focus === 'pushback' && notWorking}
       {focus !== 'natural' && example}

@@ -216,8 +216,8 @@ Note: the existing teen `short_exercise` for special time says "10 minutes", so 
 - [ ] Step 3 shows one question, the chips with times, nothing pre-selected, and a disabled button until a chip is tapped.
 - [ ] After a tap, the plan sentence and the check-in day are correct for school and any-day chips, started on every weekday (unit tests).
 - [ ] "Change" opens inline with days (2–5) and time only. The button count follows the days.
-- [ ] iPhone: one .ics with 2 entries; "Add All" creates 3 practice alarms and 1 check-in at the right local times.
-- [ ] Android: 2 intent taps create the same. Fallback .ics still works.
+- [ ] iPhone (still untested, 3 Dec 2026): one .ics with 2 entries; "Add All" creates 3 practice alarms and 1 check-in at the right local times.
+- [x] Android: the 2 Google Calendar links create the same (intent links replaced by Google Calendar links, A1). Confirmed by Tim on his phone, 3 Dec 2026. Fallback .ics not yet checked.
 - [ ] Event titles and notes come from `modules.json > trial` for the chosen module and age band.
 - [ ] The day-4 check-in appears on This week from the check-in date, pre-fills days from ticks, and routes to "keep going" or "different time" as specified.
 - [ ] No text anywhere says the parent missed, failed or is behind (rule 6).

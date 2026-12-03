@@ -3,7 +3,7 @@ import { experience, fill } from '../content';
 import type { ScreenProps } from '../App';
 import { buildIcs, downloadIcs, googleCalendarUrl, phoneTimeZone } from '../calendar';
 import { currentPlan } from '../state';
-import { eventsFor } from '../planText';
+import { checkinSentence, eventsFor, planSentence } from '../planText';
 import { NavList, NavRow } from '../components';
 import { Check } from '../icons';
 
@@ -24,6 +24,39 @@ export function Calendar({ state, update, go }: ScreenProps) {
     update({ onboarded: true });
     go('this_week');
   };
+
+  // After a round check-in (not Android): ask before downloading anything.
+  if (state.reminders === 'offer') {
+    const o = experience.quick_start.calendar_offer;
+    return (
+      <section>
+        <h1>{o.title}</h1>
+        <p>{fill(o.intro, { plan: planSentence(plan), checkin: checkinSentence(plan) })}</p>
+        <div class="actions">
+          <button
+            type="button"
+            class="primary"
+            onClick={() => {
+              download();
+              update({ reminders: 'file' });
+            }}
+          >
+            {fill(o.add_button, { n: plan.days.length })}
+          </button>
+          <button
+            type="button"
+            class="secondary"
+            onClick={() => {
+              update({ reminders: 'none', onboarded: true });
+              go('this_week');
+            }}
+          >
+            {o.skip_button}
+          </button>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section>

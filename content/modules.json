@@ -10,6 +10,7 @@
       "title": "Special time",
       "summary": "A few minutes a day where your child gets your full, friendly attention.",
       "teaser": "A few minutes a day of relaxed, child-led time together.",
+      "fit": "A good first step for most families, especially when days are full of 'no' and 'stop'.",
       "how_it_works": "Attention is the strongest reward a child gets. Regular warm attention that doesn't depend on behaviour reduces the need to get attention through misbehaviour, and makes your child more willing to cooperate when you ask for something.",
       "bands": {
         "4-9": {
@@ -60,7 +61,11 @@
             "minutes": 3,
             "event_title": "Coach: 3 min special time",
             "event_notes": "Let them choose. Follow their lead and describe what they do. Three minutes is enough."
-          }
+          },
+          "preview": "5 minutes of play your child chooses. You follow their lead and say out loud what they're doing. No teaching, no correcting, no screens.",
+          "why_short": "Regular, easy-going attention makes children more willing to listen later. It's the skill proven parenting programmes teach first.",
+          "when_hint": "Pick a time when your child is usually at home and you're not rushing.",
+          "first_time": "Tell your child: 'Tomorrow I'd like 5 minutes just with you. You choose what we do.'"
         },
         "10-16": {
           "question": "When could you spend 10 minutes with your teen on something they choose?",
@@ -71,7 +76,11 @@
             "minutes": 5,
             "event_title": "Coach: 5 min together",
             "event_notes": "Join something they pick for five minutes. Listen more than you talk."
-          }
+          },
+          "preview": "10 minutes joining something your teen chooses: a walk, cooking, a show, a game. You mostly listen. No advice, school or chores.",
+          "why_short": "Teens still need to feel you're on their side. Low-pressure time together keeps that connection and makes harder conversations easier.",
+          "when_hint": "Pick a time when your teen is usually around and not rushing off.",
+          "first_time": "Ask them: 'I'd like to spend a bit of time on something you choose. What would you pick?'"
         }
       }
     },
@@ -80,6 +89,7 @@
       "title": "Specific praise",
       "summary": "Catch your child doing something right, and say exactly what it was.",
       "teaser": "Catching your child doing something right, and saying exactly what it was.",
+      "fit": "Good if your days are full and you want something to do in passing. It takes no extra time.",
       "how_it_works": "Behaviour followed by something pleasant becomes more likely; psychologists call this reinforcement. Specific praise is a quick, free reinforcer, and naming the behaviour tells your child exactly what to repeat.",
       "variant_test": {
         "id": "m2_order",
@@ -133,7 +143,11 @@
             "minutes": 1,
             "event_title": "Coach: one good word",
             "event_notes": "Say one specific good thing you noticed. One sentence is enough."
-          }
+          },
+          "preview": "Watch for one moment when your child does something right, even partly. Say exactly what they did, right away.",
+          "why_short": "Children repeat what gets attention. Naming the exact thing they did teaches far more than 'good job'.",
+          "when_hint": "Pick a time you're usually together and things often go fairly smoothly. The reminder is your cue to start watching.",
+          "first_time": "Pick one or two things you'd like to see more of, like getting dressed or playing gently."
         },
         "10-16": {
           "question": "When is a good moment to notice something your teen does well?",
@@ -144,7 +158,11 @@
             "minutes": 1,
             "event_title": "Coach: one good word",
             "event_notes": "Say one specific good thing you noticed. One sentence is enough."
-          }
+          },
+          "preview": "Notice one thing your teen does well and tell them in one sentence. Then leave it there, with no 'but'.",
+          "why_short": "Teens hear a lot about what's going wrong. Noticing effort, briefly, builds confidence and makes them more open to you.",
+          "when_hint": "Pick a time you're usually around each other. The reminder is your cue to look for something.",
+          "first_time": "Think of one effort or choice of theirs you'd like to see more of."
         }
       }
     },
@@ -281,6 +299,7 @@
       "title": "Staying calm yourself",
       "summary": "Tools for the heated moments, and for looking after yourself.",
       "teaser": "A simple pause for heated moments, and a bit of care for yourself.",
+      "fit": "Good if heated moments are the hardest part right now. You practise on your own, no child needed.",
       "how_it_works": "When we're angry, the thinking part of the brain gets less say and we react on autopilot. A short pause gives it time to catch up. Children also copy how we handle strong feelings, so your calm helps them learn theirs.",
       "bands": {
         "4-9": {
@@ -328,7 +347,11 @@
             "minutes": 1,
             "event_title": "Coach: one slow breath",
             "event_notes": "Stop and breathe out slowly once. That's the whole practice."
-          }
+          },
+          "preview": "One minute at a calm moment: stop, breathe out slowly three times, and notice how your body feels.",
+          "why_short": "When we're angry we react on autopilot. A pause practised when calm is easier to reach when it counts, and children learn calm by watching us.",
+          "when_hint": "Pick a moment that's usually quiet for you. Practising when calm makes the pause easier in heated moments.",
+          "first_time": "Think of one moment that often gets heated. That's where the pause will help later."
         },
         "10-16": {
           "question": "When could you practise the pause for one minute?",
@@ -339,7 +362,11 @@
             "minutes": 1,
             "event_title": "Coach: one slow breath",
             "event_notes": "Stop and breathe out slowly once. That's the whole practice."
-          }
+          },
+          "preview": "One minute at a calm moment: stop, breathe out slowly three times, and notice how your body feels.",
+          "why_short": "When we're angry we react on autopilot. A pause practised when calm is easier to reach when it counts, and children learn calm by watching us.",
+          "when_hint": "Pick a moment that's usually quiet for you. Practising when calm makes the pause easier in heated moments.",
+          "first_time": "Think of one moment that often gets heated. That's where the pause will help later."
         }
       }
     }

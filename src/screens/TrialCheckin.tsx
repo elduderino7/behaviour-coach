@@ -2,10 +2,9 @@ import { useState } from 'preact/hooks';
 import { experience } from '../content';
 import { BecauseNote, NavList, NavRow, RadioList } from '../components';
 import type { ScreenProps } from '../App';
-import { buildIcs, downloadIcs, isAndroid, phoneTimeZone } from '../calendar';
+import { isAndroid } from '../calendar';
 import { currentPlan, type AppState, type RoundCheckin } from '../state';
 import { daysDone, iso, makePlan, nextRoundDays, type PracticePlan } from '../trial';
-import { eventsFor } from '../planText';
 import {
   hardRoundsInARow,
   resultFromTicks,
@@ -84,12 +83,9 @@ export function TrialCheckin({ state, update, go }: ScreenProps) {
     if (choice === 'keep_going' && (easier === 'pushback' || easier === 'natural')) next.focus = easier;
 
     const full: Partial<AppState> = { ...patch, trial: next, phase: 'trial', short };
-    if (isAndroid()) {
-      update({ ...full, reminders: 'google' });
-    } else {
-      downloadIcs(buildIcs(eventsFor({ ...state, ...full }, next), phoneTimeZone()));
-      update({ ...full, reminders: 'file' });
-    }
+    // Android: the Google Calendar links are optional on the next screen.
+    // Elsewhere the next screen asks first ("Add reminders" or "Not now").
+    update({ ...full, reminders: isAndroid() ? 'google' : 'offer' });
     go('calendar');
   };
 

@@ -357,6 +357,12 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
   color: var(--pencil);
 }
 .row .because { margin: 0; }
+.row .margin-note { margin: 4px 0 0; }
+.row-desc.fit { margin-top: 4px; }
+/* Skill preview on step 3: what you'll do, why, before the first time. */
+.preview p { margin: 4px 0; }
+.preview-label { margin: 16px 0 4px; font-weight: 700; }
+.when-question { margin-top: 32px; }
 /* The opening words carry a marker stroke over the lower part of the line. */
 .because .band {
   color: var(--on-highlighter);

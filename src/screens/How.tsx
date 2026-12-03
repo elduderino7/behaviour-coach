@@ -3,8 +3,8 @@ import { experience, fill, ui } from '../content';
 import type { ScreenProps } from '../App';
 import { buildIcs, downloadIcs, isAndroid, phoneTimeZone } from '../calendar';
 import { addDays, fromIso, iso, makePlan, nextRoundDays, startsToday, trialDays, type PracticePlan } from '../trial';
-import { checkinSentence, eventsFor, planSentence, trialContent } from '../planText';
-import { nextRoundNumber } from '../state';
+import { checkinSentence, eventsFor, moduleFor, planSentence, trialContent } from '../planText';
+import { currentPlan, nextRoundNumber } from '../state';
 import { StepProgress } from '../components';
 
 const c = experience.quick_start.how;
@@ -27,8 +27,16 @@ export function How({ state, update, go }: ScreenProps) {
     setCustomTime(null);
   };
 
-  // Round 1 (fast start) starts tomorrow. Later rounds start today if the time is still ahead.
-  const round = nextRoundNumber(state);
+  // Round 1 (fast start) starts tomorrow. Later rounds, and a change of time
+  // during a round, start today if the time is still ahead.
+  const current = currentPlan(state);
+  const midRound = state.onboarded && !!current && !current.checkedIn;
+  const round = midRound ? (current!.round ?? 1) : nextRoundNumber(state);
+  const firstRun = !state.onboarded;
+  // A new skill (fast start, or "Try a different skill") gets the preview before its time is picked.
+  const lastCheckin = state.roundCheckins?.[state.roundCheckins.length - 1];
+  const newSkill = firstRun || (!midRound && lastCheckin?.choice === 'other_skill');
+  const tc = trialContent(state);
   let plan: PracticePlan | null = null;
   let fromToday = false;
   if (choice !== null) {
@@ -36,10 +44,10 @@ export function How({ state, update, go }: ScreenProps) {
     const rule = (opt?.days ?? 'any') as 'school' | 'any';
     const time = customTime ?? opt?.time ?? otherTime;
     const label = opt?.label ?? otherLabel.trim();
-    fromToday = round > 1 && startsToday(today, 'any', time);
+    fromToday = !firstRun && startsToday(today, 'any', time);
     const days = customDays
       ? customDays.map(fromIso)
-      : round > 1
+      : !firstRun
         ? nextRoundDays(today, rule, time)
         : trialDays(today, rule);
     plan = makePlan(days, time, label, customDays ? 'custom' : rule);
@@ -56,11 +64,12 @@ export function How({ state, update, go }: ScreenProps) {
   const finish = (withReminders: boolean) => {
     if (!plan) return;
     const base = {
-      trial: { ...plan, round },
+      // A change of time during a round keeps that round's shorter version and focus.
+      trial: { ...plan, round, ...(midRound ? { variant: current!.variant, focus: current!.focus } : {}) },
       followUp: undefined,
       phase: 'trial' as const,
       // The fast start always uses the short version; later re-plans keep the parent's choice.
-      short: round === 1 ? true : state.short,
+      short: firstRun ? true : state.short,
       startDate: state.startDate ?? iso(today),
     };
     if (!withReminders) {
@@ -81,10 +90,29 @@ export function How({ state, update, go }: ScreenProps) {
 
   return (
     <section>
-      {round === 1 && <StepProgress step={3} total={3} label={c.progress} />}
-      <h1>{trialContent(state).question}</h1>
+      {firstRun && <StepProgress step={3} total={3} label={c.progress} />}
+      {newSkill && tc.preview ? (
+        <>
+          <h1>{moduleFor(state).title}</h1>
+          <div class="card preview">
+            <h2>{c.preview_title}</h2>
+            <p>{tc.preview}</p>
+            {tc.why_short && <p class="margin-note">{tc.why_short}</p>}
+            {tc.first_time && (
+              <>
+                <p class="preview-label">{c.first_time_title}</p>
+                <p>{tc.first_time}</p>
+              </>
+            )}
+          </div>
+          <h2 class="when-question">{tc.question}</h2>
+        </>
+      ) : (
+        <h1>{tc.question}</h1>
+      )}
+      {tc.when_hint && <p class="intro">{tc.when_hint}</p>}
 
-      <div class="chips" role="group" aria-label={trialContent(state).question}>
+      <div class="chips" role="group" aria-label={tc.question}>
         {c.when_options.map((o, i) => (
           <button
             key={o.label}
@@ -169,6 +197,7 @@ export function How({ state, update, go }: ScreenProps) {
         <button type="button" class="secondary" disabled={!plan} onClick={() => finish(false)}>
           {c.skip_button}
         </button>
+        {midRound && state.reminders !== 'none' && <p class="note small centred">{c.replan_note}</p>}
         <p class="note small centred">{c.privacy_note}</p>
       </div>
     </section>

@@ -27,6 +27,10 @@ Welcome → Intake → Your plan → Set up your week (when, who, reminders) →
 | After check-in | Preview of next week + share with partner | Early cliff; keeps the partner loop going | ParentApp drop-off; Kelders et al. 2012 (new content and dialogue support predict adherence) |
 | Welcome back | Never "behind"; restart short | Missing sessions makes parents feel too far behind to return | Koerting et al. 2013 (catch-up helps) |
 | Finished | Graduation, no pressure to continue | Goal is behaviour change, not maximum use | Yardley et al. ("effective engagement") |
+| Fast start step 2 | "Good fit if…" line per skill; reason for the recommended start | Low perceived relevance; choosing blind | Koerting et al. 2013 (relevance); Aldridge et al. 2024 (user control) |
+| Fast start step 3 | Skill preview before the time question: what you'll do, why it works, before the first time, a hint for picking the time (Tim, 3 Dec 2026) | First skill felt generic; a time chosen without knowing the activity fits worse | Koerting et al. 2013 (relevance, trust); Gollwitzer & Sheeran 2006 (a specific, realistic when-plan) |
+| This week | "Change time or days" during a round | Wrong timing is the most common practical barrier; waiting for the check-in to fix it | Koerting et al. 2013 (practical barriers, timing) |
+| After a round check-in | Ask before adding reminders ("Not now") | Pressure; reminders the parent didn't want | User control (Aldridge et al. 2024); rule 6 |
 | Not included | Streaks, badges, points for the parent | Weak evidence in parenting; risk of guilt | Gamification evidence mostly physical activity; user-first commitments |
 
 ## One coherent rhythm for the parent

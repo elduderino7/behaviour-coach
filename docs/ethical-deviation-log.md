@@ -23,7 +23,7 @@ Added during the build: rule 8 (discreet outside the app) and rule 9 (this log).
 | A1 | Google Calendar links on Android | 1, 2 | Open, review after friend test |
 | A2 | Calendar entries leave the phone | 1 | Open, review after friend test |
 | A3 | No network block in development mode | 2 | Accepted |
-| A4 | Temporary test menu | Design rationale, 6 | **Must close before friend launch** |
+| A4 | Temporary test menu | Design rationale, 6 | Closed for testers 3 Dec 2026: only shown after opening the app with `?test` |
 | A5 | Saved data from the first fast start discarded | Data ownership | Closed (one-off), confirmed by Tim |
 | A6 | Fast start instead of the full intake | Design rationale | Open, review after friend test |
 | A8 | "Missed a day?" kept in special time tips | 6 (wording) | Closed 2 Dec 2026: wording rule changed |
@@ -50,6 +50,7 @@ Added during the build: rule 8 (discreet outside the app) and rule 9 (this log).
   - The screen says what goes to Google and offers the .ics file instead.
   - Once saved, the same text would sync to Google anyway for Google Calendar users.
 - **Decided by:** Tim, 22 Nov 2026.
+- **Tested:** Tim confirmed on 3 Dec 2026 that the Android reminders work on his phone. The iPhone .ics file is still untested (Safari and the home-screen app): test it before iPhone users join the friend test.
 - **Review:** After the friend test. Drop it if a no-network method that works on Android appears.
 
 ### A2. Calendar entries leave the phone
@@ -78,6 +79,7 @@ Added during the build: rule 8 (discreet outside the app) and rule 9 (this log).
 - **Risk minimised by:** Hidden during the parent's first run. "Start over" says what it deletes.
 - **Decided by:** Tim, 22 Nov 2026.
 - **Review:** **Remove or hide behind a developer flag before the link goes to friends.**
+- **Update (3 Dec 2026):** Hidden behind a flag. Opening the app once with `?test` in the address turns the menu on for that phone (stored with the app's data); `?test=off` turns it off. Testers never see it unless given that link. Note: on iPhone, an app added to the home screen keeps its own storage, so the flag has to be set inside it. Delete the menu once the app is finished.
 
 ### A5. Saved data from the first fast start discarded
 

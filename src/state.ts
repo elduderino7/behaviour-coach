@@ -49,11 +49,14 @@ export interface AppState {
   /** Dates ("YYYY-MM-DD") the parent ticked "I practised today". */
   ticks: string[];
   /** How the last reminders were created, if at all. */
-  reminders?: 'google' | 'file' | 'none';
+  /** 'offer': a new round is planned and the calendar screen asks whether to add reminders. */
+  reminders?: 'google' | 'file' | 'none' | 'offer';
   /** Local date the first plan was made. */
   startDate?: string;
   /** True once the fast start is done. From then on the app opens on This week. */
   onboarded: boolean;
+  /** Shows the temporary test menu. Set by opening the app once with ?test (?test=off clears it). */
+  testMode?: boolean;
 }
 
 export const DEFAULT_STATE: AppState = {

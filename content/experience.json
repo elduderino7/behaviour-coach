@@ -105,7 +105,8 @@
     "mark_today": "{day}, today",
     "show_steps": "Show the full steps",
     "hide_steps": "Show the short version",
-    "checkin_line": "Check-in on {day}, about 2 minutes"
+    "checkin_line": "Check-in on {day}, about 2 minutes",
+    "change_plan": "Change time or days"
   },
   "after_checkin": {
     "adaptation": "Message and options from routing.json > weekly_adaptation.",
@@ -198,7 +199,8 @@
         "m6_staying_calm"
       ],
       "recommended": "m1_special_time",
-      "recommended_label": "Recommended start"
+      "recommended_label": "Recommended start",
+      "recommended_note": "Proven parenting programmes teach this one first. It makes the other skills easier."
     },
     "how": {
       "progress": "Step 3 of 3",
@@ -241,7 +243,10 @@
       "calendar_button": "Add {n} reminders",
       "skip_button": "Not now",
       "privacy_note": "Calendar entries are written to look ordinary to anyone else: \"Coach\" and a short activity, nothing about your child. Nothing is sent from this app.",
-      "chip_format": "{label} · {time}"
+      "chip_format": "{label} · {time}",
+      "preview_title": "What you'll do",
+      "first_time_title": "Before the first time",
+      "replan_note": "Your earlier calendar entries stay. You can delete them in your calendar."
     },
     "calendar_android": {
       "title": "Add your reminders",
@@ -258,6 +263,12 @@
       "intro": "Open the downloaded file and choose \"Add All\" to put both reminders in your calendar.",
       "download_again": "Download the file again",
       "continue_button": "Go to this week"
+    },
+    "calendar_offer": {
+      "title": "Add reminders for the next round?",
+      "intro": "{plan} {checkin}",
+      "add_button": "Add {n} reminders",
+      "skip_button": "Not now"
     }
   },
   "trial_checkin": {

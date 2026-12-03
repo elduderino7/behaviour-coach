@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { experience, fill, ui } from './content';
+import { experience, fill, modules, ui } from './content';
 import { SCREENS } from './navigation';
 
 describe('content', () => {
@@ -20,5 +20,22 @@ describe('content', () => {
     const texts = [JSON.stringify(ui), JSON.stringify(welcome)];
     for (const t of texts) expect(t).not.toMatch(banned);
     expect(not_this).toBeTruthy();
+  });
+
+  // Fast start: each skill on offer says who it fits, and step 3 can explain it before the time is picked.
+  it('has a fit line and a full step-3 preview for every fast-start skill and age band', () => {
+    const banned = /\b(adhd|diagnos\w*|symptoms?|treatment|therapy|disorders?)\b/i;
+    for (const id of experience.quick_start.pick_strategy.options) {
+      const m = modules.modules.find((x) => x.id === id)!;
+      expect(m.fit, id).toBeTruthy();
+      expect(m.fit).not.toMatch(banned);
+      for (const band of ['4-9', '10-16'] as const) {
+        const t = m.trial![band];
+        for (const key of ['preview', 'why_short', 'when_hint', 'first_time'] as const) {
+          expect(t[key], `${id} ${band} ${key}`).toBeTruthy();
+          expect(t[key]).not.toMatch(banned);
+        }
+      }
+    }
   });
 });

@@ -30,9 +30,14 @@ export function App() {
 
   useEffect(() => {
     loadState().then((s) => {
-      setState(s);
+      // The test menu is for building only (A4): hidden unless the app was
+      // opened once with ?test. ?test=off hides it again.
+      const flag = new URLSearchParams(window.location.search).get('test');
+      const testMode = flag === null ? !!s.testMode : flag !== 'off';
+      if (testMode !== !!s.testMode) saveState({ ...s, testMode });
+      setState({ ...s, testMode });
       setStack([s.onboarded ? 'this_week' : 'welcome']);
-      setShowTestMenu(s.onboarded);
+      setShowTestMenu(s.onboarded && testMode);
     });
   }, []);
 

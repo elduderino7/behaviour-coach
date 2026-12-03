@@ -23,6 +23,11 @@ export function moduleFor(state: Pick<AppState, 'moduleId'>) {
 
 interface TrialBlock extends TrialContent {
   question: string;
+  /** Skill preview on step 3 (never used in calendar text). */
+  preview?: string;
+  why_short?: string;
+  when_hint?: string;
+  first_time?: string;
   full?: { minutes: number; event_title: string };
   shorter?: TrialContent;
 }

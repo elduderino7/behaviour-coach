@@ -27,6 +27,12 @@ export function PickStrategy({ state, update, go }: ScreenProps) {
             tag={m.id === c.recommended ? c.recommended_label : undefined}
             title={m.title}
             description={m.teaser}
+            extra={
+              <>
+                {m.fit && <span class="row-desc fit">{m.fit}</span>}
+                {m.id === c.recommended && <span class="margin-note">{c.recommended_note}</span>}
+              </>
+            }
             onClick={() => choose(m.id)}
           />
         ))}
