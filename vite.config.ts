@@ -4,7 +4,7 @@ import { VitePWA } from 'vite-plugin-pwa';
 import ui from './content/ui.json' with { type: 'json' };
 
 // Must match the GitHub repository name (GitHub Pages serves the app at /<repo>/).
-const REPO_BASE = '/behaviour-coach/';
+const REPO_BASE = '/littlesteps/';
 
 // Rule 2 in CLAUDE.md: block all network access in the production build.
 // Not applied in dev mode, because it would break Vite's hot reload.

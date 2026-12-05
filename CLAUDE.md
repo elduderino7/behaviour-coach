@@ -1,4 +1,4 @@
-# Everyday Behaviour Coach — Stage 1 MVP
+# LittleSteps (Everyday Behaviour Coach) — Stage 1 MVP
 
 Read this file at the start of every session. Keep the "Where we left off" section at the bottom up to date at the end of every session.
 
@@ -37,7 +37,7 @@ Check every new screen and component against these:
 4. **Evidence in the margin.** "Why this works", "Because you said" and short coach remarks are margin notes in the serif italic.
 5. **Never behind.** No red outside Help, no empty "missed" marks, no counts of what wasn't done. A day not ticked looks exactly like a day still to come.
 6. **Readable when tired.** 18 px body text, lines under 60 characters, tap targets of at least 48 px (44 for small links), WCAG AA in light and dark, reduced motion respected.
-7. **Discreet and quiet.** Neutral app name and icon, no pop-ups. One moment of motion: the highlighter stroke when a day is ticked.
+7. **Discreet and quiet.** Neutral app name and icon ("LittleSteps" is logged as A9), no pop-ups. One moment of motion: the highlighter stroke when a day is ticked.
 
 ## The journey
 
@@ -91,7 +91,7 @@ Module 2 has two orders: `example_first` and `explanation_first`. It only matter
 - vite-plugin-pwa for offline use and "Add to Home Screen".
 - IndexedDB via idb-keyval.
 - Vitest unit tests for routing, personal defaults, already-doing, weekly adaptation, welcome-back trigger, and export/import.
-- Hosting: GitHub Pages (static). Base path must match the repo name.
+- Hosting: GitHub Pages (static), repository `ensayo-lab/littlesteps`, served at `https://ensayo-lab.github.io/littlesteps/`. Base path (`REPO_BASE` in `vite.config.ts`) must match the repo name, lowercase.
 - Mobile-first, large tap targets, readable contrast, screen-reader labels.
 - Look: tokens (colour, type, shape) only in the two `:root` blocks of `src/styles.css`; no colour values elsewhere. Fonts are bundled in `public/fonts/` (Atkinson Hyperlegible Next and Literata, variable woff2, latin + latin-ext, SIL OFL with each family's `OFL.txt`), declared with `@font-face` and precached by the service worker (`woff2` in `workbox.globPatterns`). They add 172 KB to the first load; nothing is fetched from another host.
 
@@ -119,3 +119,4 @@ Module 2 has two orders: `example_first` and `explanation_first`. It only matter
 - (2026-12-02) Visual design part 3 of 6 (home): practice card first, round marks with the highlighter fill (the one animation, off with reduced motion), tick inside the card, check-in line / button, focus order (pushback tips first, natural example inside the card), tips as hairline paragraphs, example quote split by `splitExample` (tested). One filled button on This week in every state. 98 tests. Next: part 4 (check-in one question per screen).
 - (2026-12-03) Ready for the 6-day friend test. Test menu hidden behind `?test` (A4 closed for testers). Skill preview: "good fit if" line per skill on step 2 and a reason for the recommended start; on step 3 a preview card for a new skill (what you'll do, why it works, before the first time) and a hint for picking the time, all from `modules.json`, never in calendar text. "Change time or days" on This week during a round (keeps the round number, shorter version and focus; the new days start today if the time is still ahead; a note says earlier calendar entries stay). After a round check-in the app no longer downloads the calendar file straight away: outside Android it asks first (`reminders: 'offer'`, "Add {n} reminders" or "Not now"). Android reminders confirmed working on Tim's phone; the iPhone .ics is still untested. New content test for the preview text. Verified on 3 Dec 2026 before merging into main: type check, 99 tests, build, CSP unchanged, and a browser walk-through (skill preview, ask-before-reminders outside Android, change time mid-round keeps the round, `?test` / `?test=off`).
 - (2026-12-03) Fixes after the merge: "Change time or days" during a round now keeps the days already behind (and today once ticked) in the round (`plan.earlier`, `roundDays`, `midRoundSplit` in `src/trial.ts`), so ticks, round marks and the check-in's pre-selected answer still count them; only the remaining sessions are planned again and get reminders. Special time 4–9 "Before the first time" no longer says "Tomorrow". "today"/"tomorrow" are lowercase after the first item in a day list ("Today and tomorrow"). 105 tests, build, CSP unchanged, browser check of a mid-round change. Next: visual design part 4 (check-in one question per screen), then check-in tailoring part 2.
+- (2026-12-05) Renamed to LittleSteps (Tim): app name and home-screen name in `content/ui.json`, page title, package name, base path `/littlesteps/`. Calendar titles keep "Coach: " (rule 8). Logged as A9; B1 and B2 updated for the move to the `ensayo-lab` organisation. Repository moving from `elduderino7/behaviour-coach` to `ensayo-lab/littlesteps` (Tim does the transfer on github.com); no testers had installed the old address.
