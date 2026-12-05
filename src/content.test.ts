@@ -39,3 +39,13 @@ describe('content', () => {
     }
   });
 });
+
+describe('practice times', () => {
+  it('run on the next days in a row, weekends included (Tim, 5 Dec 2026)', () => {
+    for (const o of experience.quick_start.how.when_options) expect(o.days).toBe('any');
+  });
+
+  it('have labels that fit any day of the week', () => {
+    for (const o of experience.quick_start.how.when_options) expect(o.label.toLowerCase()).not.toMatch(/school|homework/);
+  });
+});

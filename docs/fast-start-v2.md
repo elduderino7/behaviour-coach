@@ -27,11 +27,11 @@ Mock-up (content keys in brackets):
 Step 3 of 3
 When could you do 5 minutes of special time?        [trial.question per module and band]
 
-( After school pick-up · 17:00 )  ( After homework · 18:30 )
+( Late afternoon · 17:00 )        ( Early evening · 18:30 )
 ( Before dinner · 19:30 )         ( At bath time · 20:00 )
 ( Another time… )
 
-Tomorrow, Tuesday and Wednesday after school pick-up.   [plan_line]
+Tomorrow, Tuesday and Wednesday late afternoon.         [plan_line]
 We'll check in on Thursday.                             [checkin_line]
 Change                                                   [change_link]
 
@@ -60,6 +60,7 @@ Behaviour:
 
 - Start from tomorrow. Never today, even if the time hasn't passed: a same-day start asks too much at the moment of signing up.
 - `school`: Monday to Friday only (skip Saturday and Sunday). Public holidays are not handled in Stage 1; note it as a known limit.
+  **Update 5 Dec 2026 (Tim):** no time option uses `school` any more. All rounds run on the next 3 days in a row, weekends included, and the two school-day chips became "Late afternoon" and "Early evening". Plans saved with `school` continue every day from their next round.
 - `any`: consecutive days.
 - Check-in date = the day after the last session, at the same time as the sessions.
 
@@ -109,8 +110,8 @@ The **first weekly check-in** (after those 4 more sessions) is where the deferre
 {
   "progress": "Step 3 of 3",
   "when_options": [
-    { "label": "After school pick-up", "time": "17:00", "days": "school" },
-    { "label": "After homework", "time": "18:30", "days": "school" },
+    { "label": "Late afternoon", "time": "17:00", "days": "any" },
+    { "label": "Early evening", "time": "18:30", "days": "any" },
     { "label": "Before dinner", "time": "19:30", "days": "any" },
     { "label": "At bath time", "time": "20:00", "days": "any" }
   ],

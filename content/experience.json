@@ -206,14 +206,14 @@
       "progress": "Step 3 of 3",
       "when_options": [
         {
-          "label": "After school pick-up",
+          "label": "Late afternoon",
           "time": "17:00",
-          "days": "school"
+          "days": "any"
         },
         {
-          "label": "After homework",
+          "label": "Early evening",
           "time": "18:30",
-          "days": "school"
+          "days": "any"
         },
         {
           "label": "Before dinner",

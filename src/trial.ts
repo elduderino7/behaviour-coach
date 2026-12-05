@@ -74,6 +74,8 @@ const isWeekend = (d: Date) => d.getDay() === 0 || d.getDay() === 6;
 /**
  * The next `count` practice days, starting tomorrow (never today).
  * `school`: Monday to Friday only. Public holidays are not handled (known limit).
+ * Since 5 Dec 2026 no time option uses `school` (rounds run on the next days in a row,
+ * weekends included); kept so it can come back after the friend test.
  */
 export function trialDays(startFrom: Date, rule: 'school' | 'any', count = 3): Date[] {
   const days: Date[] = [];

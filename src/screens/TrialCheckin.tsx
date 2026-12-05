@@ -73,7 +73,9 @@ export function TrialCheckin({ state, update, go }: ScreenProps) {
   /** Next round: 3 more days at the same time, from today if the time is still ahead. */
   const nextRound = (choice: NextOption, short: boolean) => {
     const patch = record(choice);
-    const rule = plan.dayRule === 'school' ? 'school' : 'any';
+    // Rounds always run on the next 3 days, weekends included (Tim, 5 Dec 2026);
+    // plans saved with the old school-day rule continue every day from here.
+    const rule = 'any';
     const next: PracticePlan = {
       ...makePlan(nextRoundDays(new Date(), rule, plan.time), plan.time, plan.whenLabel, rule),
       round: round + 1,
