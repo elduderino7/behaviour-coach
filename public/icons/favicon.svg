@@ -1,7 +1,18 @@
-﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#4a5fc1"/>
-  <circle cx="24" cy="25" r="7" fill="#ffffff"/>
-  <circle cx="42" cy="30" r="5" fill="#7edcc6"/>
-  <path d="M12 52c1-9 6-15 12-15s11 6 12 15z" fill="#ffffff"/>
-  <path d="M33 52c1-7 4-11 9-11s8 4 9 11z" fill="#7edcc6"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- LittleSteps, simplified for small sizes: the steps taken on the highlighter, the next one plain. Colours from src/styles.css. -->
+  <style>
+    .tile { fill: #F6F7F4; }
+    .stroke { stroke: #F5D76E; }
+    .next { fill: #2F5F4F; }
+    @media (prefers-color-scheme: dark) {
+      .tile { fill: #131A17; }
+      .stroke { stroke: #E9C95B; }
+      .next { fill: #8CC4AE; }
+    }
+  </style>
+  <rect class="tile" width="64" height="64" rx="14"/>
+  <path class="stroke" d="M15 47 L32 35" fill="none" stroke-width="14" stroke-linecap="round"/>
+  <circle cx="16" cy="46" r="5" fill="#2F5F4F"/>
+  <circle cx="32" cy="35" r="6.5" fill="#2F5F4F"/>
+  <circle class="next" cx="47" cy="22" r="9.5"/>
 </svg>
